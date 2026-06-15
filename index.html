@@ -20,11 +20,58 @@
 
   <main>
     <!-- Section 1: Hero -->
-    <section id="hero"></section>
+    <section id="hero">
+      <div class="container">
+        <div class="hero-accent"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">45年<br>植此青绿</h1>
+          <p class="hero-subtitle">中国全民义务植树的数据变迁</p>
+          <p class="hero-lead">
+            从建国初期 <strong class="data-point">8.6%</strong> 到如今超过 <strong class="data-point">25%</strong> 的森林覆盖率，从一纸决议到 <strong class="data-point">175亿人次</strong> 参与的绿色长征——中国用近半个世纪的时间，书写了一部仍在继续的生态文明史诗。
+          </p>
+          <div class="hero-scroll-hint">
+            <span class="scroll-line"></span>
+            <span class="scroll-text">向下滚动，探索数据背后的故事</span>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Section 2: Timeline -->
-    <section id="timeline"></section>
+    <section id="timeline" class="alt-bg">
+      <div class="container">
+        <h2 class="section-title">绿色长征：1949—2025</h2>
+        <p class="section-desc">从建国初期的百废待兴到如今的绿水青山，中国森林覆盖率在近半个世纪中经历了怎样的变化？</p>
+
+        <div id="chart-timeline" class="chart-main"></div>
+
+        <div class="milestone-cards" id="milestone-cards">
+        </div>
+      </div>
+    </section>
     <!-- Section 3: Charts -->
-    <section id="charts"></section>
+    <section id="charts">
+      <div class="container">
+        <h2 class="section-title">数据见证：增长的绿色版图</h2>
+        <p class="section-desc">森林覆盖率之外，参与人次、城市绿化、人工林面积——多维数据共同描绘中国绿化成就。</p>
+
+        <div id="chart-coverage-main" class="chart-large"></div>
+
+        <div class="chart-grid-3">
+          <div class="chart-card">
+            <h3 class="chart-label">累计义务植树参与人次</h3>
+            <div id="chart-participants" class="chart-small"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-label">城市建成区绿化覆盖率</h3>
+            <div id="chart-urban" class="chart-small"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-label">人工林面积国际对比</h3>
+            <div id="chart-plantation" class="chart-small"></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Section 4: Map -->
     <section id="map"></section>
     <!-- Section 5: Compare -->
