@@ -1013,6 +1013,164 @@ section {
 }
 
 /* ============================================
+   飘落树叶 Canvas
+   ============================================ */
+#leaves-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   滚动进度环
+   ============================================ */
+#scroll-progress {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 90;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+#scroll-progress.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#scroll-progress svg {
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(7,20,12,0.25));
+}
+
+#progress-ring {
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+/* ============================================
+   省份点击浮层
+   ============================================ */
+.province-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(7,20,12,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.province-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.province-popup-inner {
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.province-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.province-popup-close:hover {
+  background: var(--frost);
+}
+
+.popup-province-name {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--pine);
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.06em;
+}
+
+.popup-big-number {
+  margin-bottom: var(--space-xl);
+}
+
+.popup-number-value {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 200;
+  color: var(--moss);
+  font-family: var(--font-en);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.popup-number-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.08em;
+}
+
+.popup-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.popup-stat {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  background: var(--frost);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.03em;
+}
+
+.popup-no-data {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  padding: var(--space-xl) 0;
+}
+
+/* ============================================
+   数字计数器动画
+   ============================================ */
+@keyframes counterGlow {
+  0%, 100% { text-shadow: 0 0 20px rgba(45,94,63,0.1); }
+  50% { text-shadow: 0 0 40px rgba(45,94,63,0.2); }
+}
+
+.counter-animated {
+  animation: counterGlow 2s ease-in-out infinite;
+}
+
+/* ============================================
    入场动画
    ============================================ */
 .reveal {
