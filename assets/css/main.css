@@ -1013,6 +1013,103 @@ section {
 }
 
 /* ============================================
+   森林装饰元素
+   ============================================ */
+.deco-el {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.deco-el svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hero: 雄鹿 — 右下角 */
+.deco-deer-hero {
+  bottom: 5%;
+  right: 3%;
+  width: min(220px, 25vw);
+  height: auto;
+  aspect-ratio: 10/9;
+}
+.deco-deer-hero svg { opacity: 0.7; }
+
+/* Hero: 飞鸟 — 左上角远处 */
+.deco-birds-hero {
+  top: 18%;
+  left: 8%;
+  width: min(140px, 16vw);
+  height: auto;
+  aspect-ratio: 3/2;
+}
+
+/* Timeline: 蘑菇 — 底部中央 */
+.deco-mushrooms {
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(140px, 20vw);
+  height: auto;
+  aspect-ratio: 5/3;
+}
+
+/* Charts: 瞭望塔 — 右侧中段 */
+.deco-tower {
+  top: 25%;
+  right: 2%;
+  width: min(70px, 8vw);
+  height: auto;
+  aspect-ratio: 2/5;
+}
+
+/* Map: 熊 — 左下角 */
+.deco-bear {
+  bottom: 3%;
+  left: 2%;
+  width: min(260px, 22vw);
+  height: auto;
+  aspect-ratio: 7/5;
+}
+
+/* Map: 松林+月 — 右上角 */
+.deco-pines-dark {
+  top: 8%;
+  right: 1%;
+  width: min(280px, 24vw);
+  height: auto;
+  aspect-ratio: 15/8;
+}
+
+/* Compare: 飞鹰 — 顶部右侧 */
+.deco-eagle {
+  top: 5%;
+  right: 5%;
+  width: min(160px, 18vw);
+  height: auto;
+  aspect-ratio: 2/1;
+}
+
+/* Ending: 篝火 — 底部中央 */
+.deco-campfire {
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(110px, 14vw);
+  height: auto;
+  aspect-ratio: 6/7;
+}
+
+/* === 装饰元素淡入（IntersectionObserver触发） === */
+section.in-view .deco-el {
+  opacity: 1;
+}
+
+/* ============================================
    飘落树叶 Canvas
    ============================================ */
 #leaves-canvas {

@@ -293,6 +293,22 @@ function initNavHighlight() {
 }
 
 // ============================================
+// 装饰元素入场触发
+// ============================================
+function initDecoReveal() {
+  var sections = document.querySelectorAll('section[id]');
+  var decoObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach(function(s) { decoObserver.observe(s); });
+}
+
+// ============================================
 // 入场动画
 // ============================================
 function initRevealAnimations() {
@@ -362,4 +378,5 @@ document.addEventListener('DOMContentLoaded', function() {
   initCounters();
   initPopupClose();
   initScrollProgress();
+  initDecoReveal();
 });
