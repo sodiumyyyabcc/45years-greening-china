@@ -1057,22 +1057,26 @@ section {
   aspect-ratio: 5/3;
 }
 
-/* Charts: 瞭望塔 — 右侧中段 */
+/* Charts: 瞭望塔 — 右侧巨幅近景（占整个section高度的80%） */
 .deco-tower {
-  top: 20%;
-  right: 2%;
-  width: min(90px, 9vw);
-  height: auto;
-  aspect-ratio: 2/5;
+  top: 10%;
+  right: 0;
+  width: min(200px, 18vw);
+  height: 80%;
+  max-height: 600px;
+}
+.deco-tower svg {
+  height: 100%;
+  width: auto;
 }
 
-/* Map: 熊 — 左下角 */
+/* Map: 熊 — 左下角（侧身行走） */
 .deco-bear {
   bottom: 2%;
   left: 1%;
-  width: min(300px, 24vw);
+  width: min(340px, 26vw);
   height: auto;
-  aspect-ratio: 7/5;
+  aspect-ratio: 18/11;
 }
 
 /* Map: 松林+月 — 右上角 */
@@ -1095,12 +1099,12 @@ section {
 
 /* Ending: 篝火 — 底部中央 */
 .deco-campfire {
-  bottom: 6%;
+  bottom: 4%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(140px, 16vw);
+  width: min(170px, 18vw);
   height: auto;
-  aspect-ratio: 6/7;
+  aspect-ratio: 8/9;
 }
 
 /* === 装饰元素淡入（IntersectionObserver触发） === */
