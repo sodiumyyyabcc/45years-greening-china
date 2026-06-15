@@ -1,0 +1,94 @@
+/* === CSS Custom Properties === */
+:root {
+  /* === 色彩 === */
+  --evergreen: #1e3a2f;
+  --meadow: #3a7d5a;
+  --sky: #5b9bd5;
+  --earth: #f0ebe0;
+  --autumn: #e07b4b;
+  --cloud: #fdfdfa;
+  --mist: #f5f8f3;
+
+  /* === 中性色 === */
+  --ink: #1a1a1a;
+  --ink-light: #555;
+  --ink-muted: #777;
+  --border: #ddd;
+  --border-light: #e8ece4;
+
+  /* === 字体 === */
+  --font-cn: "Alibaba PuHuiTi", "阿里巴巴普惠体", "Noto Sans SC", "思源黑体", system-ui, sans-serif;
+  --font-en: "Inter", system-ui, sans-serif;
+
+  /* === 间距 === */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-section: 120px;
+
+  /* === 排版 === */
+  --body-max: 65ch;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* === 导航 === */
+  --nav-height: 56px;
+}
+
+/* === Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-cn);
+  color: var(--ink);
+  background: var(--cloud);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+section {
+  padding: var(--space-section) var(--space-3xl);
+  position: relative;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--evergreen);
+  margin-bottom: var(--space-2xl);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--ink-light);
+  max-width: var(--body-max);
+  margin-bottom: var(--space-xl);
+  text-wrap: pretty;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.alt-bg {
+  background: var(--mist);
+}
