@@ -58,6 +58,22 @@ function renderRanks() {
 function initNavHighlight() {
   var sections = document.querySelectorAll('section[id]');
   var navLinks = document.querySelectorAll('.nav-links a');
+  var nav = document.getElementById('global-nav');
+
+  // 滚动时给导航加深背景
+  var scrollTimeout;
+  window.addEventListener('scroll', function() {
+    if (!scrollTimeout) {
+      scrollTimeout = setTimeout(function() {
+        if (window.scrollY > 60) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+        scrollTimeout = null;
+      }, 50);
+    }
+  }, { passive: true });
 
   var observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
