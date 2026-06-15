@@ -16,7 +16,18 @@
 </head>
 <body>
   <!-- 导航 -->
-  <nav id="global-nav"></nav>
+  <nav id="global-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">45年植此青绿</a>
+      <div class="nav-links">
+        <a href="#timeline">时间轴</a>
+        <a href="#charts">数据图表</a>
+        <a href="#map">中国地图</a>
+        <a href="#compare">国际对比</a>
+        <a href="#future">新形式</a>
+      </div>
+    </div>
+  </nav>
 
   <main>
     <!-- Section 1: Hero -->
@@ -96,14 +107,114 @@
       </div>
     </section>
     <!-- Section 5: Compare -->
-    <section id="compare"></section>
+    <section id="compare">
+      <div class="container">
+        <h2 class="section-title">世界坐标：中国在全球森林版图中的位置</h2>
+        <p class="section-desc">中国的森林覆盖率仍低于全球均值（约31%），但进步速度世界第一——过去20年贡献了全球新增绿化面积的四分之一。</p>
+
+        <div class="compare-layout">
+          <div id="chart-compare" class="compare-chart"></div>
+          <div class="compare-highlights">
+            <div class="highlight-card highlight-green">
+              <div class="highlight-number">第 5 位</div>
+              <div class="highlight-label">森林面积全球排名</div>
+              <div class="highlight-sub">226 万平方公里</div>
+            </div>
+            <div class="highlight-card highlight-orange">
+              <div class="highlight-number">世界第一</div>
+              <div class="highlight-label">人工林面积</div>
+              <div class="highlight-sub">7950 万公顷</div>
+            </div>
+            <div class="highlight-card highlight-blue">
+              <div class="highlight-number">1/4</div>
+              <div class="highlight-label">贡献全球新增绿化面积</div>
+              <div class="highlight-sub">21世纪以来全球最多</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Section 6: Future -->
-    <section id="future"></section>
+    <section id="future" class="alt-bg">
+      <div class="container">
+        <h2 class="section-title">指尖上的绿色：数字化时代的全民参与</h2>
+        <p class="section-desc">从线下挥锹铲土到指尖轻点屏幕，义务植树的形式在数字化浪潮中发生了深刻变革。人人可参与，时时可尽责。</p>
+
+        <div class="future-layout">
+          <div class="ant-forest-card">
+            <svg class="tree-icon" width="48" height="48" viewBox="0 0 24 24">
+              <path d="M12 2 L16 10 L12 10 L18 18 L12 18 L20 22 L4 22 L12 18 L6 18 L12 10 L8 10 Z" fill="#3a7d5a"/>
+            </svg>
+            <h3>蚂蚁森林</h3>
+            <p class="ant-desc">2016年上线，全球最大个人碳账户平台</p>
+            <div class="ant-stats">
+              <div class="ant-stat">
+                <span class="ant-stat-num">7亿+</span>
+                <span class="ant-stat-label">用户参与</span>
+              </div>
+              <div class="ant-stat">
+                <span class="ant-stat-num">5.48亿</span>
+                <span class="ant-stat-label">累计种树（棵）</span>
+              </div>
+              <div class="ant-stat">
+                <span class="ant-stat-num">580万亩</span>
+                <span class="ant-stat-label">种植总面积</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="future-mini-cards">
+            <div class="future-mini">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#3a7d5a"/>
+              </svg>
+              <h4>线上认种认养</h4>
+              <p>15省试点，云端选苗，线下代种</p>
+            </div>
+            <div class="future-mini">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" fill="#3a7d5a"/>
+              </svg>
+              <h4>企业绿色责任</h4>
+              <p>41.8亿元捐资，蚂蚁集团等企业参与</p>
+            </div>
+            <div class="future-mini">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75" fill="none" stroke="#3a7d5a" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <h4>50+种尽责形式</h4>
+              <p>从造林绿化到抚育管护，人人可参与</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- Section 7: Ending -->
-    <section id="ending"></section>
+    <section id="ending">
+      <div class="ending-content">
+        <blockquote class="ending-quote">"绿水青山就是金山银山"</blockquote>
+        <div class="ending-divider"></div>
+        <p class="ending-text">
+          从 8.6% 到超过 25%，从一纸决议到 7 亿人指尖的绿色能量——<br>
+          中国的绿色转身，是政策的推力，<br>
+          更是每一个普通人的参与和坚守。
+        </p>
+        <div class="ending-keywords">
+          <span>全民参与</span>
+          <span class="kw-dot"></span>
+          <span>生态文明</span>
+          <span class="kw-dot"></span>
+          <span>绿色发展</span>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="data-sources"></footer>
+  <footer id="data-sources">
+    <div class="sources-inner">
+      数据来源：国家林业和草原局 · 全国绿化委员会办公室 · 联合国粮食及农业组织(FAO) · 世界银行 · 蚂蚁集团ESG报告 · 国家统计局 · 住房和城乡建设部
+    </div>
+  </footer>
 
   <!-- Scripts -->
   <script src="assets/js/data.js"></script>
