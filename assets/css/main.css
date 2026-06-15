@@ -17,7 +17,7 @@
   --border-light: #e8ece4;
 
   /* === 字体 === */
-  --font-cn: "Alibaba PuHuiTi", "阿里巴巴普惠体", "Noto Sans SC", "思源黑体", system-ui, sans-serif;
+  --font-cn: "Alibaba PuHuiTi 2.0", "Alibaba PuHuiTi", "阿里巴巴普惠体", "Noto Sans SC", "思源黑体", system-ui, sans-serif;
   --font-en: "Inter", system-ui, sans-serif;
 
   /* === 间距 === */
@@ -208,6 +208,14 @@ section {
   font-weight: 600;
   color: var(--ink);
   margin: var(--space-sm) 0;
+}
+
+.milestone-card .event-coverage {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--meadow);
+  font-family: var(--font-en);
+  margin-bottom: var(--space-xs);
 }
 
 .milestone-card .event-desc {
@@ -638,7 +646,7 @@ section {
 
 #data-sources .sources-inner {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.6);
   line-height: 1.8;
   max-width: 1200px;
   margin: 0 auto;
@@ -767,5 +775,9 @@ section {
 
   .nav-inner {
     padding: 0 var(--space-md);
+  }
+
+  .story-badges {
+    flex-direction: column;
   }
 }

@@ -227,13 +227,9 @@ function initPlantationChart() {
   var dom = document.getElementById('chart-plantation');
   if (!dom) return;
   var chart = echarts.init(dom);
-  var plantationData = [
-    { country: "中国", area: 79.5 },
-    { country: "印度", area: 12.3 },
-    { country: "美国", area: 26.4 },
-    { country: "俄罗斯", area: 20.1 },
-    { country: "日本", area: 10.3 }
-  ].sort(function(a, b) { return a.area - b.area; });
+  var plantationData = (window.FOREST_DATA && window.FOREST_DATA.plantation)
+    ? window.FOREST_DATA.plantation.slice().sort(function(a, b) { return a.area - b.area; })
+    : [];
 
   chart.setOption({
     tooltip: { trigger: 'axis' },
@@ -335,6 +331,18 @@ function initCompareChart() {
 // 图7: 中国地图（异步加载GeoJSON）
 var mapChartInstance = null;
 
+// 省份名称映射：data.js 简称 → GeoJSON 全称
+var PROVINCE_NAME_MAP = {
+  '北京': '北京市', '天津': '天津市', '河北': '河北省', '山西': '山西省',
+  '内蒙古': '内蒙古自治区', '辽宁': '辽宁省', '吉林': '吉林省', '黑龙江': '黑龙江省',
+  '上海': '上海市', '江苏': '江苏省', '浙江': '浙江省', '安徽': '安徽省',
+  '福建': '福建省', '江西': '江西省', '山东': '山东省', '河南': '河南省',
+  '湖北': '湖北省', '湖南': '湖南省', '广东': '广东省', '广西': '广西壮族自治区',
+  '海南': '海南省', '重庆': '重庆市', '四川': '四川省', '贵州': '贵州省',
+  '云南': '云南省', '西藏': '西藏自治区', '陕西': '陕西省', '甘肃': '甘肃省',
+  '青海': '青海省', '宁夏': '宁夏回族自治区', '新疆': '新疆维吾尔自治区'
+};
+
 function initMapChart() {
   var dom = document.getElementById('chart-map');
   if (!dom || mapChartInstance) return;
@@ -346,8 +354,13 @@ function initMapChart() {
       mapChartInstance = echarts.init(dom);
 
       var provinces = window.FOREST_DATA.provinces;
+
+      // 用 GeoJSON 全称作为 key，确保 tooltip 能正确查找
       var dataMap = {};
-      provinces.forEach(function(p) { dataMap[p.name] = p.coverage; });
+      provinces.forEach(function(p) {
+        var fullName = PROVINCE_NAME_MAP[p.name] || p.name;
+        dataMap[fullName] = p.coverage;
+      });
 
       mapChartInstance.setOption({
         tooltip: {
@@ -387,7 +400,8 @@ function initMapChart() {
             itemStyle: { areaColor: '#ffd166' }
           },
           data: provinces.map(function(p) {
-            return { name: p.name, value: p.coverage };
+            var fullName = PROVINCE_NAME_MAP[p.name] || p.name;
+            return { name: fullName, value: p.coverage };
           })
         }]
       });

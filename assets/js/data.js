@@ -69,16 +69,16 @@ window.FOREST_DATA = {
     { name: "新疆", coverage: 5.0 }
   ],
 
-  // 数据集5：国际对比
+  // 数据集5：国际对比 (数据来源：FAO 2024、World Bank 2023)
   international: [
-    { country: "芬兰", coverage: 72.9 },
-    { country: "日本", coverage: 68.5 },
+    { country: "芬兰", coverage: 73.7 },
+    { country: "日本", coverage: 68.4 },
     { country: "韩国", coverage: 64.3 },
-    { country: "巴西", coverage: 61.9 },
+    { country: "巴西", coverage: 59.0 },
     { country: "俄罗斯", coverage: 49.8 },
-    { country: "美国", coverage: 30.8 },
+    { country: "美国", coverage: 33.9 },
     { country: "中国", coverage: 25.3, highlight: true },
-    { country: "印度", coverage: 24.7 }
+    { country: "印度", coverage: 24.5 }
   ],
 
   // 数据集6：政策里程碑
@@ -130,7 +130,16 @@ window.FOREST_DATA = {
     startYear: 2016
   },
 
-  // 数据集8：地图标注故事
+  // 数据集8：人工林面积国际对比（百万公顷）
+  plantation: [
+    { country: "中国", area: 79.5 },
+    { country: "印度", area: 12.3 },
+    { country: "美国", area: 26.4 },
+    { country: "俄罗斯", area: 20.1 },
+    { country: "日本", area: 10.3 }
+  ],
+
+  // 数据集9：地图标注故事
   mapStories: [
     { name: "塞罕坝", province: "河北", desc: "三代人60年，荒原变林海，人工林115万亩" },
     { name: "毛乌素", province: "陕西", desc: "中国四大沙地之一，经过70年治理即将从版图消失" },

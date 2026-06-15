@@ -3,7 +3,7 @@
 // --- 里程碑卡片动态生成 ---
 function renderMilestones() {
   var container = document.getElementById('milestone-cards');
-  if (!container) return;
+  if (!container || !window.FOREST_DATA) return;
   var milestones = window.FOREST_DATA.milestones;
 
   container.innerHTML = milestones.map(function(m) {
@@ -11,24 +11,27 @@ function renderMilestones() {
       '<div class="card-stripe stripe-' + m.color + '"></div>' +
       '<div class="year">' + m.year + '</div>' +
       '<div class="event-title">' + m.title + '</div>' +
-      '<div class="event-desc">覆盖率 ' + m.coverage + '%</div>' +
+      '<div class="event-coverage">森林覆盖率 ' + m.coverage + '%</div>' +
+      '<div class="event-desc">' + m.desc + '</div>' +
     '</div>';
   }).join('');
 }
 
 // --- 排行榜生成 ---
 function renderRanks() {
+  if (!window.FOREST_DATA) return;
   var provinces = window.FOREST_DATA.provinces;
   var sorted = provinces.slice().sort(function(a, b) { return b.coverage - a.coverage; });
   var top5 = sorted.slice(0, 5);
   var bottom5 = sorted.slice(-5).reverse();
+  var totalProvinces = provinces.length;
 
-  function renderList(data, containerId) {
+  function renderList(data, containerId, startRank) {
     var container = document.getElementById(containerId);
     if (!container) return;
     container.innerHTML = data.map(function(p, i) {
       return '<li>' +
-        '<span class="rank-num">' + (i + 1) + '</span>' +
+        '<span class="rank-num">' + (startRank + i) + '</span>' +
         '<span class="rank-name">' + p.name + '</span>' +
         '<span class="mini-bar"><span class="mini-bar-fill" style="width:' + Math.min(p.coverage, 100) + '%"></span></span>' +
         '<span class="rank-value">' + p.coverage + '%</span>' +
@@ -36,8 +39,8 @@ function renderRanks() {
     }).join('');
   }
 
-  renderList(top5, 'rank-top');
-  renderList(bottom5, 'rank-bottom');
+  renderList(top5, 'rank-top', 1);
+  renderList(bottom5, 'rank-bottom', totalProvinces - bottom5.length + 1);
 
   // 故事标注
   var badges = document.getElementById('story-badges');
@@ -118,6 +121,10 @@ function initMapLazyLoad() {
 
 // --- 统一入口 ---
 document.addEventListener('DOMContentLoaded', function() {
+  if (typeof window.FOREST_DATA === 'undefined') {
+    console.error('数据文件加载失败，请检查 data.js 是否正常加载。');
+    return;
+  }
   renderMilestones();
   renderRanks();
   initNavHighlight();
