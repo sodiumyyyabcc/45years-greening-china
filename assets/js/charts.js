@@ -347,22 +347,19 @@ function initMapChart() {
   var dom = document.getElementById('chart-map');
   if (!dom || mapChartInstance) return;
 
-  fetch('assets/geo/china.json')
-    .then(function(resp) { return resp.json(); })
-    .then(function(geoJson) {
-      echarts.registerMap('china', geoJson);
-      mapChartInstance = echarts.init(dom);
+  function renderMap(geoJson) {
+    echarts.registerMap('china', geoJson);
+    mapChartInstance = echarts.init(dom);
 
-      var provinces = window.FOREST_DATA.provinces;
+    var provinces = window.FOREST_DATA.provinces;
 
-      // 用 GeoJSON 全称作为 key，确保 tooltip 能正确查找
-      var dataMap = {};
-      provinces.forEach(function(p) {
-        var fullName = PROVINCE_NAME_MAP[p.name] || p.name;
-        dataMap[fullName] = p.coverage;
-      });
+    var dataMap = {};
+    provinces.forEach(function(p) {
+      var fullName = PROVINCE_NAME_MAP[p.name] || p.name;
+      dataMap[fullName] = p.coverage;
+    });
 
-      mapChartInstance.setOption({
+    mapChartInstance.setOption({
         tooltip: {
           trigger: 'item',
           formatter: function(params) {
@@ -407,10 +404,19 @@ function initMapChart() {
       });
 
       window.CHART_INSTANCES.push(mapChartInstance);
-    })
-    .catch(function(e) {
-      console.error('Failed to load GeoJSON:', e);
-    });
+  }
+
+  // 优先使用预加载的 GeoJSON（离线可用），否则 fetch
+  if (window.CHINA_GEOJSON) {
+    renderMap(window.CHINA_GEOJSON);
+  } else {
+    fetch('assets/geo/china.json')
+      .then(function(resp) { return resp.json(); })
+      .then(renderMap)
+      .catch(function(e) {
+        console.error('Failed to load GeoJSON:', e);
+      });
+  }
 }
 
 // 图8: 三北防护林工程造林面积 + 森林覆盖率变化
