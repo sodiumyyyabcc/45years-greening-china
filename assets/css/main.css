@@ -149,6 +149,64 @@ section {
 }
 
 /* ============================================
+   分区过渡 — 树冠剪影分隔线
+   ============================================ */
+.section-divider {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.section-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--snow);
+  clip-path: polygon(
+    0% 100%, 2% 55%, 5% 70%, 9% 40%, 14% 65%,
+    18% 35%, 23% 55%, 28% 30%, 33% 50%, 38% 25%,
+    42% 48%, 47% 20%, 52% 40%, 57% 28%, 62% 50%,
+    67% 22%, 72% 42%, 77% 32%, 82% 55%, 87% 28%,
+    90% 45%, 94% 35%, 97% 50%, 100% 30%,
+    100% 100%
+  );
+}
+
+.section-divider.dark {
+  background: var(--pine);
+}
+
+.section-divider.dark::before {
+  background: var(--pine-deep);
+}
+
+.section-divider.frost {
+  background: var(--pine);
+}
+
+.section-divider.frost::before {
+  background: var(--frost);
+}
+
+/* 反向 — 底部树冠 */
+.section-divider.bottom {
+  height: 80px;
+}
+
+.section-divider.bottom::before {
+  clip-path: polygon(
+    0% 0%, 2% 45%, 5% 30%, 9% 60%, 14% 35%,
+    18% 65%, 23% 45%, 28% 70%, 33% 50%, 38% 75%,
+    42% 52%, 47% 80%, 52% 60%, 57% 72%, 62% 50%,
+    67% 78%, 72% 58%, 77% 68%, 82% 45%, 87% 72%,
+    90% 55%, 94% 65%, 97% 50%, 100% 70%,
+    100% 0%
+  );
+}
+
+/* ============================================
    Hero — 深黑密林开场
    ============================================ */
 #hero {
@@ -156,6 +214,33 @@ section {
   display: flex;
   align-items: center;
   background:
+    /* 光线穿透效果 — 从左上方射入 */
+    repeating-linear-gradient(
+      105deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(255,255,255,0.018) 40px,
+      rgba(255,255,255,0.018) 42px,
+      transparent 42px,
+      transparent 160px,
+      rgba(255,255,255,0.025) 160px,
+      rgba(255,255,255,0.025) 163px,
+      transparent 163px,
+      transparent 280px
+    ),
+    /* 第二组光线 — 更宽更稀 */
+    repeating-linear-gradient(
+      98deg,
+      transparent 0px,
+      transparent 70px,
+      rgba(255,255,255,0.012) 70px,
+      rgba(255,255,255,0.012) 74px,
+      transparent 74px,
+      transparent 320px,
+      rgba(255,255,255,0.02) 320px,
+      rgba(255,255,255,0.02) 325px,
+      transparent 325px
+    ),
     /* 树干竖线条纹 */
     repeating-linear-gradient(
       90deg,
@@ -164,17 +249,12 @@ section {
       rgba(255,255,255,0.015) 120px,
       rgba(255,255,255,0.015) 122px
     ),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0px,
-      transparent 280px,
-      rgba(255,255,255,0.01) 280px,
-      rgba(255,255,255,0.01) 283px
-    ),
+    /* 琥珀暖光 — 右下角 */
+    radial-gradient(ellipse 50% 40% at 85% 90%, rgba(196,135,74,0.12) 0%, transparent 60%),
     /* 底部光晕 */
-    radial-gradient(ellipse 80% 30% at 50% 100%, rgba(45,94,63,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 35% at 50% 100%, rgba(45,94,63,0.35) 0%, transparent 60%),
     /* 顶部冷光 */
-    radial-gradient(ellipse 60% 40% at 30% 0%, rgba(107,153,181,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 40% at 25% 0%, rgba(107,153,181,0.12) 0%, transparent 50%),
     /* 主体背景 */
     linear-gradient(175deg, var(--pine-deep) 0%, var(--pine) 40%, var(--spruce) 100%);
   padding-top: calc(var(--nav-height) + var(--space-4xl));
@@ -183,20 +263,68 @@ section {
   color: #fff;
 }
 
-/* 装饰性森林几何 */
+/* Hero 雾霭层 */
+#hero .container {
+  position: relative;
+  z-index: 2;
+}
+
 #hero::before {
   content: '';
   position: absolute;
-  top: 15%;
-  right: 5%;
-  width: 300px;
-  height: 500px;
+  inset: 0;
   background:
-    /* 树冠三角 */
-    linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.03) 100%);
-  clip-path: polygon(50% 0%, 0% 100%, 25% 100%, 50% 30%, 75% 100%, 100% 100%);
+    /* 雾霭条纹 */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 200px,
+      rgba(255,255,255,0.015) 200px,
+      rgba(255,255,255,0.015) 240px,
+      transparent 240px,
+      transparent 500px,
+      rgba(255,255,255,0.02) 500px,
+      rgba(255,255,255,0.02) 560px
+    );
   pointer-events: none;
+  z-index: 1;
+}
+
+/* Hero 装饰性森林几何 — 多个树冠剪影 */
+#hero .hero-geo-layer {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#hero .hero-geo-1 {
+  top: 10%;
+  right: 3%;
+  width: 380px;
+  height: 560px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.025) 100%);
+  clip-path: polygon(50% 0%, 0% 100%, 20% 100%, 50% 25%, 80% 100%, 100% 100%);
+  opacity: 0.6;
+}
+
+#hero .hero-geo-2 {
+  top: 30%;
+  left: 2%;
+  width: 200px;
+  height: 320px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
   opacity: 0.5;
+}
+
+#hero .hero-geo-3 {
+  bottom: 15%;
+  right: 20%;
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 50%;
+  opacity: 0.4;
 }
 
 /* 底部树影剪影层 */
@@ -256,7 +384,10 @@ section {
   line-height: 1.05;
   letter-spacing: 0.02em;
   text-wrap: balance;
-  text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+  text-shadow:
+    0 0 80px rgba(45,94,63,0.5),
+    0 0 160px rgba(45,94,63,0.25),
+    0 2px 40px rgba(0,0,0,0.4);
 }
 
 .hero-subtitle {
@@ -283,7 +414,23 @@ section {
   font-family: var(--font-en);
   font-feature-settings: "tnum";
   font-size: 1.2em;
-  text-shadow: 0 0 20px rgba(255,255,255,0.3);
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.4),
+    0 0 40px rgba(196,135,74,0.3),
+    0 0 80px rgba(196,135,74,0.15);
+  position: relative;
+}
+
+/* 数据点底部光斑 */
+.data-point::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196,135,74,0.5), transparent);
+  pointer-events: none;
 }
 
 .hero-scroll-hint {
@@ -387,8 +534,19 @@ section {
   background: var(--snow);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 40px rgba(45,94,63,0.04),
+    0 0 80px rgba(45,94,63,0.02);
   padding: var(--space-xl) var(--space-lg);
+  transition: box-shadow 0.5s ease;
+}
+
+.chart-main:hover {
+  box-shadow:
+    var(--shadow-md),
+    0 0 60px rgba(45,94,63,0.06),
+    0 0 120px rgba(45,94,63,0.03);
 }
 
 .milestone-cards {
@@ -466,6 +624,28 @@ section {
 /* ============================================
    Charts — 图表数据区
    ============================================ */
+#charts {
+  background:
+    radial-gradient(ellipse 40% 30% at 85% 15%, rgba(107,153,181,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 85%, rgba(45,94,63,0.04) 0%, transparent 50%),
+    var(--snow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰光斑 */
+#charts::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(45,94,63,0.04);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
 .chart-large {
   width: 100%;
   height: 400px;
@@ -473,8 +653,12 @@ section {
   background: var(--snow);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 60px rgba(45,94,63,0.05),
+    0 0 120px rgba(45,94,63,0.025);
   padding: var(--space-xl) var(--space-lg);
+  transition: box-shadow 0.5s ease;
 }
 
 .chart-grid-3 {
@@ -487,14 +671,19 @@ section {
   background: var(--snow);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 30px rgba(45,94,63,0.03);
   padding: var(--space-xl) var(--space-lg);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
 
 .chart-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--fog);
+  box-shadow:
+    var(--shadow-md),
+    0 0 50px rgba(45,94,63,0.06);
+  border-color: var(--lichen);
+  transform: translateY(-2px);
 }
 
 .chart-label {
@@ -519,6 +708,87 @@ section {
 .chart-small {
   width: 100%;
   height: 220px;
+}
+
+/* ============================================
+   Stats Banner — 核心数据横条
+   ============================================ */
+.stats-banner {
+  background:
+    linear-gradient(180deg, var(--pine) 0%, var(--spruce) 100%);
+  padding: var(--space-2xl) var(--space-3xl);
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* 背景纹理 */
+.stats-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 60px,
+      rgba(255,255,255,0.015) 60px,
+      rgba(255,255,255,0.015) 62px
+    ),
+    radial-gradient(ellipse 50% 30% at 80% 50%, rgba(196,135,74,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 20% 50%, rgba(107,153,181,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.stats-banner-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xl);
+  position: relative;
+  z-index: 1;
+}
+
+.stats-banner-item {
+  text-align: center;
+  flex: 1;
+  max-width: 220px;
+}
+
+.stats-banner-num {
+  display: block;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 200;
+  color: #fff;
+  font-family: var(--font-en);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-shadow:
+    0 0 30px rgba(196,135,74,0.3),
+    0 0 60px rgba(196,135,74,0.15);
+}
+
+.stats-banner-label {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+.stats-banner-divider {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(255,255,255,0.15) 30%,
+    rgba(255,255,255,0.15) 70%,
+    transparent 100%
+  );
+  flex-shrink: 0;
 }
 
 /* ============================================
@@ -946,6 +1216,15 @@ section {
 /* ============================================
    Compare — 国际对标
    ============================================ */
+#compare {
+  background:
+    radial-gradient(ellipse 60% 30% at 15% 50%, rgba(107,153,181,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(45,94,63,0.03) 0%, transparent 50%),
+    var(--snow);
+  position: relative;
+  overflow: hidden;
+}
+
 .compare-layout {
   display: flex;
   gap: var(--space-2xl);
@@ -973,12 +1252,31 @@ section {
   padding: var(--space-xl);
   border-radius: var(--radius-md);
   text-align: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
+.highlight-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.highlight-green::after { background: var(--moss); }
+.highlight-orange::after { background: var(--amber); }
+.highlight-blue::after { background: var(--glacier); }
+
+.highlight-card:hover::after { opacity: 1; }
+
 .highlight-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .highlight-green {
@@ -986,7 +1284,7 @@ section {
   border: 1px solid #d0ded2;
 }
 .highlight-orange {
-  background: #f7f2ec;
+  background: #faf5ee;
   border: 1px solid #e8dac8;
 }
 .highlight-blue {
@@ -995,16 +1293,23 @@ section {
 }
 
 .highlight-number {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 200;
   color: var(--pine);
   font-family: var(--font-en);
   line-height: 1.15;
   letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(45,94,63,0.08);
 }
 
-.highlight-orange .highlight-number { color: var(--amber); }
-.highlight-blue .highlight-number { color: var(--glacier); }
+.highlight-orange .highlight-number {
+  color: var(--amber);
+  text-shadow: 0 0 30px rgba(196,135,74,0.2);
+}
+.highlight-blue .highlight-number {
+  color: var(--glacier);
+  text-shadow: 0 0 30px rgba(107,153,181,0.15);
+}
 
 .highlight-label {
   font-size: 0.9rem;
@@ -1327,6 +1632,9 @@ section {
   color: #fff;
   letter-spacing: 0.1em;
 }
+
+.ending-keywords span:first-child { color: var(--amber); }
+.ending-keywords span:last-child { color: var(--glacier); }
 
 .kw-dot {
   width: 4px;
@@ -1678,6 +1986,12 @@ section.in-view .deco-el {
   .carbon-layout { flex-direction: column; }
   .carbon-chart { height: 280px; }
 
+  .stats-banner-inner { flex-wrap: wrap; gap: var(--space-lg); }
+  .stats-banner-divider { display: none; }
+  .stats-banner-item { max-width: 45%; flex: none; }
+  .section-divider { height: 36px; }
+  .section-divider.bottom { height: 48px; }
+
   .nav-links { gap: var(--space-md); }
   .nav-links a { font-size: 0.7rem; }
 }
@@ -1730,4 +2044,6 @@ section.in-view .deco-el {
 
   .story-badges { flex-direction: column; }
   .ending-quote { font-size: 1.3rem; }
+  .stats-banner-item { max-width: 100%; }
+  .stats-banner-num { font-size: 1.8rem; }
 }
