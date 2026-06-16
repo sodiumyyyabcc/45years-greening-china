@@ -209,6 +209,20 @@ section {
 /* ============================================
    Hero — 深黑密林开场
    ============================================ */
+/* Hero 背景全景图 */
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.hero-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 #hero {
   min-height: 100vh;
   display: flex;
@@ -646,6 +660,43 @@ section {
   pointer-events: none;
 }
 
+/* 林间光斑纹理 — 浅色区共享 */
+#ecocases::before,
+#compare::before,
+#charts::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#charts::after {
+  bottom: 8%;
+  left: 5%;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(107,153,181,0.04);
+  border-radius: 50%;
+}
+
+#ecocases::before {
+  top: 12%;
+  left: 3%;
+  width: 160px;
+  height: 160px;
+  border: 1px solid rgba(45,94,63,0.05);
+  border-radius: 50%;
+}
+
+#compare::before {
+  bottom: 10%;
+  right: 6%;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(107,153,181,0.05);
+  border-radius: 50%;
+}
+
 .chart-large {
   width: 100%;
   height: 400px;
@@ -794,6 +845,21 @@ section {
 /* ============================================
    Shelterbelt — 三北防护林
    ============================================ */
+/* Shelterbelt 背景全景图 */
+.shelter-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.shelter-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 #shelterbelt {
   background:
     radial-gradient(ellipse 70% 50% at 80% 20%, rgba(107,153,181,0.04) 0%, transparent 60%),
@@ -907,6 +973,21 @@ section {
 /* ============================================
    Map — 密林暗色主题（页面视觉锚点）
    ============================================ */
+/* Map 背景远山图 */
+.map-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.map-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 #map {
   background:
     /* 树干竖线 */
@@ -1546,6 +1627,21 @@ section {
 /* ============================================
    Ending — 墨色尾声
    ============================================ */
+/* Ending 背景密林图 */
+.ending-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ending-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 #ending {
   background:
     radial-gradient(ellipse 60% 30% at 50% 0%, rgba(45,94,63,0.2) 0%, transparent 50%),
