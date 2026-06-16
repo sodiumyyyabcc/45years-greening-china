@@ -144,5 +144,100 @@ window.FOREST_DATA = {
     { name: "塞罕坝", province: "河北", desc: "三代人60年，荒原变林海，人工林115万亩" },
     { name: "毛乌素", province: "陕西", desc: "中国四大沙地之一，经过70年治理即将从版图消失" },
     { name: "陕北退耕还林", province: "陕西", desc: "20余年退耕还林，黄土高原主色调由黄变绿" }
-  ]
+  ],
+
+  // 数据集10：三北防护林工程
+  threeNorth: {
+    name: "三北防护林工程",
+    englishName: "Three-North Shelterbelt Program",
+    startYear: 1978,
+    endYear: 2050,
+    duration: 73,
+    length: "4,500 km",
+    provinces: 13,
+    coverage: "407万 km²",
+    description: "世界最大的生态工程，东起黑龙江宾县，西至新疆乌孜别里山口，横跨西北、华北、东北13个省份，规划造林3,560万公顷。",
+    // 各阶段造林面积（万公顷）
+    phases: [
+      { phase: "一期 1978-1985", area: 605, highlight: false },
+      { phase: "二期 1986-1995", area: 818, highlight: false },
+      { phase: "三期 1996-2000", area: 463, highlight: false },
+      { phase: "四期 2001-2010", area: 802, highlight: false },
+      { phase: "五期 2011-2020", area: 645, highlight: true },
+      { phase: "六期 2021-2030", area: 520, highlight: false }
+    ],
+    // 工程区森林覆盖率变化
+    coverageChange: [
+      { year: 1977, value: 5.05 },
+      { year: 1990, value: 7.20 },
+      { year: 2000, value: 8.83 },
+      { year: 2010, value: 11.63 },
+      { year: 2020, value: 13.84 }
+    ],
+    totalAfforestation: 3853, // 万公顷，截至2025年累计
+    unit: "万公顷",
+    keyFacts: [
+      { label: "工程区森林覆盖率", value: "5.05% → 13.84%", desc: "1977年 → 2020年" },
+      { label: "累计造林保存面积", value: "3,853 万公顷", desc: "相当于 1.5 个英国的面积" },
+      { label: "治理沙化土地", value: "3,300 万公顷", desc: "沙化土地面积连续缩减" }
+    ]
+  },
+
+  // 数据集11：典型生态工程案例
+  ecoCases: [
+    {
+      name: "塞罕坝",
+      location: "河北承德",
+      duration: "1962 - 至今",
+      story: "三代人扎根荒漠六十余载，从一棵松到百万亩林海，将“黄沙遮天日、飞鸟无栖树”的荒原变成世界上面积最大的人工林。2017年获联合国“地球卫士奖”。",
+      treeArea: "115万亩",
+      coverageChange: "11.4% → 82%",
+      carbonStorage: "860万吨/年",
+      honor: "地球卫士奖"
+    },
+    {
+      name: "毛乌素",
+      location: "陕西榆林",
+      duration: "1959 - 至今",
+      story: "中国四大沙地之一，经过70年不懈治理，植被覆盖率从不足1%提升至93%，即将成为中国第一个被人为“消灭”的沙漠。",
+      treeArea: "600万亩",
+      coverageChange: "0.9% → 93%",
+      carbonStorage: "1,200万吨/年",
+      honor: "全球生态修复典范"
+    },
+    {
+      name: "右玉",
+      location: "山西朔州",
+      duration: "1950 - 至今",
+      story: "70%的土地曾被沙化，二十任县委书记接力植树，林木绿化率从不足0.3%提升到57%，将“不毛之地”变成“塞上绿洲”。",
+      treeArea: "170万亩",
+      coverageChange: "0.3% → 57%",
+      carbonStorage: "380万吨/年",
+      honor: "国家级生态示范区"
+    }
+  ],
+
+  // 数据集12：中国森林碳汇
+  carbonSink: {
+    // 森林植被碳储量（亿吨碳）
+    stockTimeline: [
+      { year: 1990, stock: 65.2 },
+      { year: 2000, stock: 75.3 },
+      { year: 2010, stock: 84.2 },
+      { year: 2020, stock: 92.4 },
+      { year: 2025, stock: 98.6 }
+    ],
+    currentStock: 98.6,        // 亿吨碳，当前森林植被碳储量
+    annualSequestration: 1.2,  // 亿吨CO₂/年，年固碳量
+    equivalent: "4.4亿吨标准煤", // 相当于减排
+    contribution: "森林碳汇贡献了全国碳中和目标的约12%",
+    // 碳储量国际对比（亿吨碳）
+    international: [
+      { country: "俄罗斯", stock: 360 },
+      { country: "巴西", stock: 280 },
+      { country: "中国", stock: 98.6, highlight: true },
+      { country: "美国", stock: 85 },
+      { country: "印度", stock: 28 }
+    ]
+  }
 };

@@ -58,6 +58,37 @@ function renderRanks() {
 }
 
 // ============================================
+// 生态奇迹案例动态生成
+// ============================================
+function renderEcoCases() {
+  var grid = document.getElementById('ecocases-grid');
+  if (!grid || !window.FOREST_DATA.ecoCases) return;
+
+  grid.innerHTML = window.FOREST_DATA.ecoCases.map(function(c) {
+    return '<div class="ecocase-card">' +
+      '<h3 class="ecocase-name">' + c.name + '</h3>' +
+      '<div class="ecocase-location">' + c.location + ' · ' + c.duration + '</div>' +
+      '<p class="ecocase-story">' + c.story + '</p>' +
+      '<div class="ecocase-metrics">' +
+        '<div class="ecocase-metric">' +
+          '<div class="ecocase-metric-value">' + c.treeArea + '</div>' +
+          '<div class="ecocase-metric-label">造林面积</div>' +
+        '</div>' +
+        '<div class="ecocase-metric">' +
+          '<div class="ecocase-metric-value">' + c.coverageChange + '</div>' +
+          '<div class="ecocase-metric-label">森林覆盖率变化</div>' +
+        '</div>' +
+        '<div class="ecocase-metric">' +
+          '<div class="ecocase-metric-value">' + c.carbonStorage + '</div>' +
+          '<div class="ecocase-metric-label">年固碳量</div>' +
+        '</div>' +
+      '</div>' +
+      '<span class="ecocase-honor">' + c.honor + '</span>' +
+    '</div>';
+  }).join('');
+}
+
+// ============================================
 // 数字滚动计数器
 // ============================================
 function initCounters() {
@@ -312,8 +343,8 @@ function initDecoReveal() {
 // 入场动画
 // ============================================
 function initRevealAnimations() {
-  var revealEls = document.querySelectorAll('.section-title, .section-desc, .chart-card, .highlight-card, .story-badge, .future-mini, .milestone-card');
-  var chartEls = document.querySelectorAll('.chart-main, .chart-large, .map-main, .compare-chart, .ant-forest-card');
+  var revealEls = document.querySelectorAll('.section-title, .section-desc, .chart-card, .highlight-card, .story-badge, .future-mini, .milestone-card, .fact-card, .ecocase-card, .carbon-highlight, .shelter-story');
+  var chartEls = document.querySelectorAll('.chart-main, .chart-large, .map-main, .compare-chart, .ant-forest-card, .shelter-chart, .carbon-chart');
 
   var staggerDelay = 0;
   var revealObserver = new IntersectionObserver(function(entries) {
@@ -372,6 +403,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   renderMilestones();
   renderRanks();
+  renderEcoCases();
   initNavHighlight();
   initRevealAnimations();
   initMapLazyLoad();
