@@ -1,55 +1,111 @@
 @echo off
-chcp 65001 >nul
-title 45年植此青绿 — 数据新闻
+setlocal enabledelayedexpansion
+title 45年植此青绿
 
 echo.
-echo   ╔══════════════════════════════════╗
-echo   ║   45年植此青绿 — 数据新闻作品    ║
-echo   ║   第十一届中国数据新闻大赛       ║
-echo   ╚══════════════════════════════════╝
+echo   ========================================
+echo     45年植此青绿 —— 启动本地服务器
+echo     第十一届中国数据新闻大赛参赛作品
+echo   ========================================
 echo.
-echo   正在启动本地服务器...
 
-:: 尝试端口 8765，被占用则尝试其他端口
-set PORT=8765
+:: ============================================
+:: 第一步：检测 Python
+:: ============================================
+echo   [1/3] 检测 Python ...
 
-:find_port
-python -c "import socket; s=socket.socket(); s.bind(('',%PORT%)); s.close()" 2>nul
-if %errorlevel% neq 0 (
-    set /a PORT+=1
-    goto find_port
+set PYTHON_CMD=
+
+:: 方式1: py launcher (Windows 官方推荐)
+py --version >nul 2>&1
+if !errorlevel! equ 0 (
+    set PYTHON_CMD=py
+    echo   [OK] 找到 Python (py launcher)
+    goto :found
 )
 
-:: 检测 Python
+:: 方式2: python
 python --version >nul 2>&1
-if %errorlevel% equ 0 (
-    echo   Python 服务器已启动: http://localhost:%PORT%
-    echo   按 Ctrl+C 停止服务器
-    echo.
-    start http://localhost:%PORT%
-    python -m http.server %PORT%
-    goto end
+if !errorlevel! equ 0 (
+    set PYTHON_CMD=python
+    echo   [OK] 找到 Python (python)
+    goto :found
 )
 
-:: 备选：尝试 Python3
+:: 方式3: python3
 python3 --version >nul 2>&1
-if %errorlevel% equ 0 (
-    echo   Python3 服务器已启动: http://localhost:%PORT%
-    echo   按 Ctrl+C 停止服务器
-    echo.
-    start http://localhost:%PORT%
-    python3 -m http.server %PORT%
-    goto end
+if !errorlevel! equ 0 (
+    set PYTHON_CMD=python3
+    echo   [OK] 找到 Python (python3)
+    goto :found
 )
 
-:: 无 Python 时的提示
+:: 都没找到 —— 显示错误
 echo.
-echo   [错误] 未检测到 Python，请手动安装 Python 后重试：
-echo   https://www.python.org/downloads/
+echo   [失败] 未检测到 Python
 echo.
-echo   或使用任意 HTTP 服务器打开此文件夹。
+echo   ========================================
+echo   请安装 Python 后重试：
+echo.
+echo   方法一：打开 Microsoft Store
+echo     搜索 "Python 3.13" 并安装
+echo.
+echo   方法二：官网下载
+echo     https://www.python.org/downloads/
+echo     注意！安装时勾选 "Add python.exe to PATH"
+echo.
+echo   安装完成后，回到这里双击"启动网页.bat"
+echo   ========================================
 echo.
 pause
-goto end
+exit /b 1
 
-:end
+:found
+
+:: 确认一下版本
+for /f "tokens=*" %%v in ('%PYTHON_CMD% --version 2^>^&1') do echo   [OK] %%v
+
+:: ============================================
+:: 第二步：找可用端口
+:: ============================================
+echo   [2/3] 查找可用端口 ...
+
+for /l %%p in (8765,1,8775) do (
+    %PYTHON_CMD% -c "import socket; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('',%%p)); s.close()" 2>nul
+    if !errorlevel! equ 0 (
+        set PORT=%%p
+        echo   [OK] 使用端口 !PORT!
+        goto :start
+    )
+)
+
+echo   [失败] 8765-8775 端口均被占用
+pause
+exit /b 1
+
+:: ============================================
+:: 第三步：启动
+:: ============================================
+:start
+echo   [3/3] 启动服务器 ...
+
+echo.
+echo   ========================================
+echo     服务器地址：
+echo.
+echo     本机访问:   http://localhost:!PORT!
+echo.
+echo     按 Ctrl+C 停止服务器
+echo   ========================================
+echo.
+
+:: 先打开浏览器（浏览器启动需要1-2秒，此时服务器刚好就绪）
+start "" http://localhost:!PORT!
+
+:: 启动服务器
+%PYTHON_CMD% -m http.server !PORT! --bind 0.0.0.0
+
+:: 服务器停止后
+echo.
+echo   服务器已停止。按任意键关闭窗口。
+pause >nul

@@ -9,6 +9,7 @@
   var leaves = [];
   var LEAF_COUNT = 35;
   var animationId;
+  var running = false;
 
   // 树叶形状路径
   function drawLeaf(ctx, x, y, size, rotation, alpha) {
@@ -85,21 +86,34 @@
     }
   }
 
+  var resizeTimer;
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }, 150);
   }
 
   function animate() {
+    running = true;
     updateLeaves();
     renderLeaves();
     animationId = requestAnimationFrame(animate);
   }
 
+  function stopAnimation() {
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    }
+    running = false;
+  }
+
   function handleVisibility() {
     if (document.hidden) {
-      cancelAnimationFrame(animationId);
-    } else {
+      stopAnimation();
+    } else if (!running) {
       animate();
     }
   }
@@ -121,7 +135,7 @@
   // 页面不可见时暂停
   prefersReduced.addEventListener('change', function(e) {
     if (e.matches) {
-      cancelAnimationFrame(animationId);
+      stopAnimation();
       canvas.style.display = 'none';
     } else {
       canvas.style.display = 'block';

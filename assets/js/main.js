@@ -46,15 +46,6 @@ function renderRanks() {
   renderList(top5, 'rank-top', 1);
   renderList(bottom5, 'rank-bottom', totalProvinces - bottom5.length + 1);
 
-  var badges = document.getElementById('story-badges');
-  if (badges) {
-    badges.innerHTML = window.FOREST_DATA.mapStories.map(function(s) {
-      return '<div class="story-badge">' +
-        '<div class="badge-name">' + s.name + '</div>' +
-        '<div class="badge-desc">' + s.desc + '</div>' +
-      '</div>';
-    }).join('');
-  }
 }
 
 // ============================================
@@ -97,9 +88,9 @@ function initCounters() {
 
   function animateCounter(el) {
     var target = parseFloat(el.getAttribute('data-counter'));
-    var suffix = el.getAttribute('data-suffix') || '';
+    var suffix = '';
     var prefix = el.getAttribute('data-prefix') || '';
-    var decimals = el.getAttribute('data-decimals') ? parseInt(el.getAttribute('data-decimals')) : (target % 1 === 0 ? 0 : 1);
+    var decimals = (target % 1 === 0 && target < 100) ? 0 : (target % 1 === 0 ? 0 : 1);
     var duration = 2000;
     var startTime = null;
 
@@ -127,7 +118,7 @@ function initCounters() {
         counterObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.2 });
 
   counters.forEach(function(el) { counterObserver.observe(el); });
 }
@@ -163,23 +154,14 @@ function bindMapClick() {
   mapChartRef.on('click', function(params) {
     if (!params.name || params.name === '') return;
 
-    var PROVINCE_NAME_MAP = {
-      '北京': '北京市', '天津': '天津市', '河北': '河北省', '山西': '山西省',
-      '内蒙古': '内蒙古自治区', '辽宁': '辽宁省', '吉林': '吉林省', '黑龙江': '黑龙江省',
-      '上海': '上海市', '江苏': '江苏省', '浙江': '浙江省', '安徽': '安徽省',
-      '福建': '福建省', '江西': '江西省', '山东': '山东省', '河南': '河南省',
-      '湖北': '湖北省', '湖南': '湖南省', '广东': '广东省', '广西': '广西壮族自治区',
-      '海南': '海南省', '重庆': '重庆市', '四川': '四川省', '贵州': '贵州省',
-      '云南': '云南省', '西藏': '西藏自治区', '陕西': '陕西省', '甘肃': '甘肃省',
-      '青海': '青海省', '宁夏': '宁夏回族自治区', '新疆': '新疆维吾尔自治区'
-    };
+    var nameMap = window.FOREST_DATA.PROVINCE_NAME_MAP;
 
     var fullName = params.name;
     var shortName = fullName;
 
     // 反向查找简称
-    for (var key in PROVINCE_NAME_MAP) {
-      if (PROVINCE_NAME_MAP[key] === fullName) {
+    for (var key in nameMap) {
+      if (nameMap[key] === fullName) {
         shortName = key;
         break;
       }
@@ -262,7 +244,8 @@ function initPopupClose() {
 // ============================================
 function initScrollProgress() {
   var ring = document.getElementById('progress-ring');
-  if (!ring) return;
+  var indicator = document.getElementById('scroll-progress');
+  if (!ring || !indicator) return;
 
   var circumference = 2 * Math.PI * 17; // ~106.8
 
@@ -273,7 +256,9 @@ function initScrollProgress() {
     var offset = circumference * (1 - progress);
     ring.setAttribute('stroke-dashoffset', offset);
 
-    var indicator = document.getElementById('scroll-progress');
+    // 同步无障碍属性
+    indicator.setAttribute('aria-valuenow', Math.round(progress * 100));
+
     if (scrollTop > 300) {
       indicator.classList.add('visible');
     } else {
@@ -343,14 +328,18 @@ function initDecoReveal() {
 // 入场动画
 // ============================================
 function initRevealAnimations() {
-  var revealEls = document.querySelectorAll('.section-title, .section-desc, .chart-card, .highlight-card, .story-badge, .future-mini, .milestone-card, .fact-card, .ecocase-card, .carbon-highlight, .shelter-story');
+  var revealEls = document.querySelectorAll('.section-title, .section-desc, .chart-card, .highlight-card, .future-mini, .milestone-card, .fact-card, .ecocase-card, .carbon-highlight, .shelter-story');
   var chartEls = document.querySelectorAll('.chart-main, .chart-large, .map-main, .compare-chart, .ant-forest-card, .shelter-chart, .carbon-chart');
 
   var staggerDelay = 0;
+  var MAX_DELAY = 0.9; // 最大延迟封顶，防止底部元素动画过于滞后
+
   var revealObserver = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
       if (entry.isIntersecting) {
-        entry.target.style.transitionDelay = (staggerDelay * 0.06) + 's';
+        // stagger 延迟递增，但不超过 MAX_DELAY
+        var delay = Math.min(staggerDelay * 0.06, MAX_DELAY);
+        entry.target.style.transitionDelay = delay + 's';
         entry.target.classList.add('visible');
         staggerDelay++;
       }
@@ -366,9 +355,6 @@ function initRevealAnimations() {
     el.classList.add('chart-reveal');
     revealObserver.observe(el);
   });
-
-  // 重置 stagger 计数器
-  setTimeout(function() { staggerDelay = 0; }, 5000);
 }
 
 // ============================================

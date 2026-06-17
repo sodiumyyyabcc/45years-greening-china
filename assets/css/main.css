@@ -109,6 +109,7 @@ section {
 }
 
 .section-title {
+  font-size: 1.75rem;
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 600;
   color: var(--pine);
@@ -224,6 +225,7 @@ section {
 }
 
 #hero {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -392,6 +394,7 @@ section {
 }
 
 .hero-title {
+  font-size: 3rem;
   font-size: clamp(3rem, 7vw, 6rem);
   font-weight: 300;
   color: #fff;
@@ -767,7 +770,7 @@ section {
 .stats-banner {
   background:
     linear-gradient(180deg, var(--pine) 0%, var(--spruce) 100%);
-  padding: var(--space-2xl) var(--space-3xl);
+  padding: var(--space-3xl) var(--space-2xl);
   position: relative;
   z-index: 5;
   overflow: hidden;
@@ -792,54 +795,69 @@ section {
 }
 
 .stats-banner-inner {
-  max-width: 1100px;
+  max-width: 960px;
   margin: 0 auto;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  gap: var(--space-2xl);
+  gap: 0;
   position: relative;
   z-index: 1;
 }
 
 .stats-banner-item {
-  text-align: center;
   flex: 1;
-  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
 }
 
 .stats-banner-num {
   display: block;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 200;
+  font-size: 3rem;
+  font-weight: 300;
   color: #fff;
   font-family: var(--font-en);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
   text-shadow:
-    0 0 30px rgba(196,135,74,0.3),
-    0 0 60px rgba(196,135,74,0.15);
+    0 0 40px rgba(196,135,74,0.25),
+    0 0 80px rgba(196,135,74,0.1);
+}
+
+.stats-banner-unit {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+  letter-spacing: 0.04em;
 }
 
 .stats-banner-label {
   display: block;
-  font-size: 0.78rem;
-  color: rgba(255,255,255,0.45);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
   margin-top: var(--space-sm);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   font-weight: 300;
 }
 
 .stats-banner-divider {
   width: 1px;
-  height: 48px;
   background: linear-gradient(180deg,
     transparent 0%,
-    rgba(255,255,255,0.15) 30%,
-    rgba(255,255,255,0.15) 70%,
+    rgba(255,255,255,0.12) 20%,
+    rgba(255,255,255,0.12) 80%,
     transparent 100%
   );
   flex-shrink: 0;
+  align-self: stretch;
+  margin: var(--space-lg) 0;
 }
 
 /* ============================================
@@ -881,7 +899,6 @@ section {
 
 .shelter-chart {
   flex: 6;
-  height: 380px;
   background: var(--snow);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
@@ -1051,13 +1068,12 @@ section {
 .map-layout {
   display: flex;
   gap: var(--space-2xl);
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .map-main {
-  flex: 7;
+  flex: 8;
   min-width: 0;
-  height: 560px;
   background: rgba(255,255,255,0.94);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
@@ -1142,35 +1158,6 @@ section {
   border-radius: 2px;
 }
 
-.story-badges {
-  display: flex;
-  gap: var(--space-lg);
-  margin-top: var(--space-2xl);
-}
-
-.story-badge {
-  flex: 1;
-  background: rgba(255,255,255,0.04);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255,255,255,0.05);
-  padding: var(--space-xl);
-  text-align: center;
-  backdrop-filter: blur(8px);
-}
-
-.story-badge .badge-name {
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: rgba(255,255,255,0.85);
-  margin-bottom: var(--space-sm);
-  letter-spacing: 0.04em;
-}
-
-.story-badge .badge-desc {
-  font-size: 0.82rem;
-  color: rgba(255,255,255,0.4);
-  line-height: 1.7;
-}
 
 /* ============================================
    EcoCases — 生态奇迹案例
@@ -1199,6 +1186,8 @@ section {
   box-shadow: var(--shadow-sm);
   padding: var(--space-2xl) var(--space-xl);
   text-align: center;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
   position: relative;
   overflow: hidden;
@@ -1238,6 +1227,7 @@ section {
 }
 
 .ecocase-story {
+  flex: 1;
   font-size: 0.88rem;
   color: var(--ink-light);
   line-height: 1.85;
@@ -1256,6 +1246,7 @@ section {
 
 .ecocase-metric {
   text-align: center;
+  min-width: 120px;
 }
 
 .ecocase-metric-value {
@@ -1263,8 +1254,9 @@ section {
   font-weight: 200;
   color: var(--moss);
   font-family: var(--font-en);
-  line-height: 1.1;
+  line-height: 1.4;
   letter-spacing: -0.02em;
+  min-height: 2.1em;
 }
 
 .ecocase-metric-label {
@@ -1283,6 +1275,8 @@ section {
   padding: var(--space-xs) var(--space-md);
   border-radius: 100px;
   letter-spacing: 0.06em;
+  min-width: 140px;
+  text-align: center;
 }
 
 /* 生态案例装饰: 松果 */
@@ -1309,12 +1303,11 @@ section {
 .compare-layout {
   display: flex;
   gap: var(--space-2xl);
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .compare-chart {
-  flex: 5;
-  height: 400px;
+  flex: 6;
   background: var(--snow);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
@@ -1324,6 +1317,7 @@ section {
 
 .compare-highlights {
   flex: 3;
+  min-width: 240px;
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -1422,25 +1416,23 @@ section {
 
 .carbon-layout {
   display: flex;
+  flex-direction: column;
   gap: var(--space-2xl);
-  align-items: stretch;
   margin-bottom: var(--space-2xl);
 }
 
 .carbon-highlights {
-  flex: 4;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
 }
 
 .carbon-highlight {
-  flex: 1;
   background: var(--snow);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
   box-shadow: var(--shadow-sm);
-  padding: var(--space-xl);
+  padding: var(--space-2xl) var(--space-xl);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1488,7 +1480,7 @@ section {
 }
 
 .carbon-chart {
-  flex: 5;
+  width: 100%;
   height: 340px;
   background: var(--snow);
   border-radius: var(--radius-lg);
@@ -1580,6 +1572,62 @@ section {
   color: var(--ink-muted);
   margin-top: var(--space-sm);
   letter-spacing: 0.06em;
+}
+
+/* 蚂蚁森林实景图集 */
+.ant-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+
+.ant-gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ant-gallery-item:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 8px 30px rgba(7,20,12,0.2),
+    0 0 0 2px rgba(45,94,63,0.25);
+}
+
+.ant-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.7) brightness(1.05);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.ant-gallery-item:hover img {
+  filter: saturate(1) brightness(1.1);
+  transform: scale(1.06);
+}
+
+/* 绿色蒙版 — 使图片与森林冷色调融合 */
+.ant-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(13,40,24,0.18) 0%,
+      rgba(13,40,24,0.06) 40%,
+      rgba(7,20,12,0.25) 100%
+    );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ant-gallery-item:hover .ant-gallery-overlay {
+  opacity: 0.5;
 }
 
 .future-mini-cards {
@@ -1692,6 +1740,7 @@ section {
 }
 
 .ending-quote {
+  font-size: 1.5rem;
   font-size: clamp(1.5rem, 3.5vw, 2.25rem);
   font-weight: 200;
   font-style: italic;
@@ -1750,8 +1799,8 @@ section {
 }
 
 #data-sources .sources-inner {
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
   line-height: 1.8;
   max-width: 1200px;
   margin: 0 auto;
@@ -2079,12 +2128,11 @@ section.in-view .deco-el {
   .shelter-layout { flex-direction: column; }
   .shelter-chart { height: 320px; }
   .ecocases-grid { grid-template-columns: 1fr 1fr; }
-  .carbon-layout { flex-direction: column; }
   .carbon-chart { height: 280px; }
 
-  .stats-banner-inner { flex-wrap: wrap; gap: var(--space-lg); }
+  .stats-banner-inner { flex-wrap: wrap; gap: 0; }
   .stats-banner-divider { display: none; }
-  .stats-banner-item { max-width: 45%; flex: none; }
+  .stats-banner-item { flex: 1 1 45%; padding: var(--space-md); }
   .section-divider { height: 36px; }
   .section-divider.bottom { height: 48px; }
 
@@ -2114,9 +2162,10 @@ section.in-view .deco-el {
 
   .milestone-cards { grid-template-columns: 1fr; }
   .ant-stats { flex-direction: column; gap: var(--space-md); }
+  .ant-gallery { grid-template-columns: 1fr 1fr; }
   .ecocases-grid { grid-template-columns: 1fr; }
   .shelter-facts { flex-direction: column; }
-  .carbon-highlights { gap: var(--space-sm); }
+  .carbon-highlights { grid-template-columns: 1fr; gap: var(--space-sm); }
 
   .chart-main { height: 280px; }
   .chart-large { height: 300px; }
@@ -2138,8 +2187,7 @@ section.in-view .deco-el {
   .nav-links a { font-size: 0.7rem; white-space: nowrap; flex-shrink: 0; }
   .nav-brand { font-size: 0.8rem; }
 
-  .story-badges { flex-direction: column; }
   .ending-quote { font-size: 1.3rem; }
-  .stats-banner-item { max-width: 100%; }
-  .stats-banner-num { font-size: 1.8rem; }
+  .stats-banner-item { flex: 1 1 100%; padding: var(--space-sm) var(--space-md); }
+  .stats-banner-num { font-size: 2.2rem; }
 }

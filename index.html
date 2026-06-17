@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>45年植此青绿 — 中国全民义务植树的数据变迁</title>
   <meta name="description" content="从8.6%到超过25%的森林覆盖率，175亿人次参与的绿色长征——数据新闻作品，聚焦中国全民义务植树45年数据变迁。">
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/@alleyway-boop/fonts@1.0.0/css/index.css" rel="stylesheet">
+  <!-- 字体：纯本地系统字体栈，无需外网 -->
+  <!-- 阿里巴巴普惠体 → 思源黑体 → 微软雅黑 → 系统默认 -->
+  <style>
+    @font-face {
+      font-family: 'Inter-fallback';
+      src: local('Segoe UI'), local('Arial');
+    }
+  </style>
   <!-- ECharts (本地) -->
   <script src="assets/js/echarts.min.js"></script>
   <!-- Styles -->
@@ -21,7 +23,7 @@
   <canvas id="leaves-canvas" aria-hidden="true"></canvas>
 
   <!-- 滚动进度指示器 -->
-  <div id="scroll-progress" aria-hidden="true">
+  <div id="scroll-progress" aria-label="页面滚动进度" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true">
     <svg width="40" height="40" viewBox="0 0 40 40">
       <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
       <circle id="progress-ring" cx="20" cy="20" r="17" fill="none" stroke="#4a7c59" stroke-width="1.5"
@@ -35,15 +37,15 @@
     <div class="nav-inner">
       <a href="#hero" class="nav-brand">45年植此青绿</a>
       <div class="nav-links">
-        <a href="#timeline">时间轴</a>
-        <a href="#charts">数据图表</a>
+        <a href="#timeline">绿色长征</a>
+        <a href="#charts">绿色见证</a>
         <a href="#shelterbelt">绿色长城</a>
-        <a href="#map">中国地图</a>
+        <a href="#map">绿色版图</a>
         <a href="#ecocases">大地回春</a>
-        <a href="#compare">国际对比</a>
+        <a href="#compare">世界坐标</a>
         <a href="#carbon">绿色碳库</a>
-        <a href="#future">新形式</a>
-        <a href="#ending">结尾</a>
+        <a href="#future">指尖上的绿色</a>
+        <a href="#ending">结语</a>
       </div>
     </div>
   </nav>
@@ -367,23 +369,27 @@
     <div class="stats-banner" aria-hidden="true">
       <div class="stats-banner-inner">
         <div class="stats-banner-item">
-          <span class="stats-banner-num" data-counter="175" data-suffix=" 亿人次">175</span>
+          <span class="stats-banner-num" data-counter="175">175</span>
+          <span class="stats-banner-unit">亿人次</span>
           <span class="stats-banner-label">累计义务植树参与</span>
         </div>
         <div class="stats-banner-divider"></div>
         <div class="stats-banner-item">
-          <span class="stats-banner-num" data-counter="781" data-suffix=" 亿株">781</span>
+          <span class="stats-banner-num" data-counter="781">781</span>
+          <span class="stats-banner-unit">亿株</span>
           <span class="stats-banner-label">累计植树总株数</span>
         </div>
         <div class="stats-banner-divider"></div>
         <div class="stats-banner-item">
-          <span class="stats-banner-num" data-counter="25.3" data-suffix="%">25.3</span>
+          <span class="stats-banner-num" data-counter="25.3">25.3</span>
+          <span class="stats-banner-unit">%</span>
           <span class="stats-banner-label">2025年森林覆盖率</span>
         </div>
         <div class="stats-banner-divider"></div>
         <div class="stats-banner-item">
-          <span class="stats-banner-num" data-counter="7950" data-suffix=" 万公顷">7950</span>
-          <span class="stats-banner-label">人工林面积·世界第一</span>
+          <span class="stats-banner-num" data-counter="7950">7950</span>
+          <span class="stats-banner-unit">万公顷</span>
+          <span class="stats-banner-label">人工林面积 · 世界第一</span>
         </div>
       </div>
     </div>
@@ -436,7 +442,6 @@
           </div>
         </div>
 
-        <div class="story-badges" id="story-badges"></div>
       </div>
 
       <!-- Map装饰: 熊（左下角） -->
@@ -637,6 +642,20 @@
               <div class="ant-stat">
                 <span class="ant-stat-num">580万亩</span>
                 <span class="ant-stat-label">种植总面积</span>
+              </div>
+            </div>
+            <div class="ant-gallery">
+              <div class="ant-gallery-item">
+                <img src="assets/images/ant-forest-1.jpg" alt="蚂蚁森林种植现场" loading="lazy">
+                <div class="ant-gallery-overlay"></div>
+              </div>
+              <div class="ant-gallery-item">
+                <img src="assets/images/ant-forest-2.jpg" alt="蚂蚁森林绿化成果" loading="lazy">
+                <div class="ant-gallery-overlay"></div>
+              </div>
+              <div class="ant-gallery-item">
+                <img src="assets/images/ant-forest-3.jpg" alt="蚂蚁森林生态恢复" loading="lazy">
+                <div class="ant-gallery-overlay"></div>
               </div>
             </div>
           </div>
