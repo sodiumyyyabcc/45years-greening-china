@@ -1384,13 +1384,13 @@ section {
 }
 
 .section-image-caption {
-  margin-top: var(--space-sm);
-  font-size: 0.82rem;
-  color: var(--ink-muted);
+  margin-top: var(--space-md);
+  font-size: 0.92rem;
+  color: var(--ink-light);
   text-align: center;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.03em;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 /* 1949 → 2025 荒山变绿洲对比插图 */
@@ -2318,6 +2318,6 @@ section.in-view .deco-el {
   .stats-banner-num { font-size: 2.2rem; }
 
   .section-image-wrap { aspect-ratio: 16 / 9; }
-  .section-image-caption { font-size: 0.75rem; }
+  .section-image-caption { font-size: 0.85rem; }
   .ecocase-image { height: 140px; }
 }
