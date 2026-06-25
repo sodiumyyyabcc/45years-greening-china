@@ -1,0 +1,2193 @@
+/* ============================================
+   45年植此青绿 — 设计系统
+   核心气质：森林的高冷、深邃、神秘
+   色彩基调：冷墨绿 → 冰灰 → 深黑
+   ============================================ */
+
+/* === CSS Custom Properties === */
+:root {
+  /* 核心色 */
+  --pine: #0d2818;         /* 松针深黑绿 */
+  --pine-deep: #07140c;    /* 密林最深色 */
+  --spruce: #173e2c;       /* 云杉绿 */
+  --moss: #2d5e3f;         /* 苔藓冷绿 */
+  --lichen: #4a7c59;       /* 地衣中绿 */
+  --frost: #ebeee8;        /* 暖调冷白灰 — 微暖不冰冷 */
+  --mist-cold: #dfe5dc;    /* 暖雾 */
+  --fog: #c8d3c6;          /* 山岚灰绿 — 稍暖 */
+  --stone: #8f9b8c;        /* 暖石色 */
+
+  /* 强调色 */
+  --amber: #c4874a;        /* 暖琥珀 */
+  --glacier: #6b99b5;      /* 冰川蓝 */
+  --snow: #f5f6f3;         /* 暖雪白 */
+
+  /* 中性色 */
+  --ink: #111613;
+  --ink-light: #3d4641;
+  --ink-muted: #6b756f;
+  --border: #cfd6d0;
+  --border-light: #dde3de;
+
+  /* 字体 */
+  --font-cn: "Alibaba PuHuiTi 2.0", "Alibaba PuHuiTi", "阿里巴巴普惠体", "Noto Sans SC", "思源黑体", system-ui, sans-serif;
+  --font-en: "Inter", system-ui, sans-serif;
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 80px;
+  --space-section: 120px;
+
+  /* 排版 */
+  --body-max: 62ch;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* 导航 */
+  --nav-height: 56px;
+
+  /* 阴影 (冷色调) */
+  --shadow-sm: 0 1px 3px rgba(7,20,12,0.06);
+  --shadow-md: 0 4px 20px rgba(7,20,12,0.1);
+  --shadow-lg: 0 8px 40px rgba(7,20,12,0.14);
+  --shadow-glow: 0 0 80px rgba(45,94,63,0.15);
+}
+
+/* === Reset === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-cn);
+  color: var(--ink);
+  background: var(--snow);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* === 全页微妙纹理 === */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(7,20,12,0.008) 2px,
+      rgba(7,20,12,0.008) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: var(--space-section) var(--space-3xl);
+  position: relative;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--pine);
+  margin-bottom: var(--space-sm);
+  line-height: 1.15;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+  position: relative;
+}
+
+/* 标题左侧装饰短线 */
+.section-title::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: var(--moss);
+  margin-bottom: var(--space-lg);
+  border-radius: 1px;
+}
+
+.section-desc {
+  font-size: 1.12rem;
+  color: var(--ink-light);
+  max-width: 68ch;
+  margin-bottom: var(--space-2xl);
+  text-wrap: pretty;
+  line-height: 1.95;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.alt-bg {
+  background: var(--frost);
+}
+
+/* ============================================
+   分区过渡 — 树冠剪影分隔线
+   ============================================ */
+.section-divider {
+  position: relative;
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.section-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--snow);
+  clip-path: polygon(
+    0% 100%, 2% 55%, 5% 70%, 9% 40%, 14% 65%,
+    18% 35%, 23% 55%, 28% 30%, 33% 50%, 38% 25%,
+    42% 48%, 47% 20%, 52% 40%, 57% 28%, 62% 50%,
+    67% 22%, 72% 42%, 77% 32%, 82% 55%, 87% 28%,
+    90% 45%, 94% 35%, 97% 50%, 100% 30%,
+    100% 100%
+  );
+}
+
+.section-divider.dark {
+  background: var(--pine);
+}
+
+.section-divider.dark::before {
+  background: var(--pine-deep);
+}
+
+.section-divider.frost {
+  background: var(--pine);
+}
+
+.section-divider.frost::before {
+  background: var(--frost);
+}
+
+/* 反向 — 底部树冠 */
+.section-divider.bottom {
+  height: 80px;
+}
+
+.section-divider.bottom::before {
+  clip-path: polygon(
+    0% 0%, 2% 45%, 5% 30%, 9% 60%, 14% 35%,
+    18% 65%, 23% 45%, 28% 70%, 33% 50%, 38% 75%,
+    42% 52%, 47% 80%, 52% 60%, 57% 72%, 62% 50%,
+    67% 78%, 72% 58%, 77% 68%, 82% 45%, 87% 72%,
+    90% 55%, 94% 65%, 97% 50%, 100% 70%,
+    100% 0%
+  );
+}
+
+/* ============================================
+   Hero — 深黑密林开场
+   ============================================ */
+/* Hero 背景全景图 */
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.hero-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background:
+    /* 光线穿透效果 — 从左上方射入 */
+    repeating-linear-gradient(
+      105deg,
+      transparent 0px,
+      transparent 40px,
+      rgba(255,255,255,0.018) 40px,
+      rgba(255,255,255,0.018) 42px,
+      transparent 42px,
+      transparent 160px,
+      rgba(255,255,255,0.025) 160px,
+      rgba(255,255,255,0.025) 163px,
+      transparent 163px,
+      transparent 280px
+    ),
+    /* 第二组光线 — 更宽更稀 */
+    repeating-linear-gradient(
+      98deg,
+      transparent 0px,
+      transparent 70px,
+      rgba(255,255,255,0.012) 70px,
+      rgba(255,255,255,0.012) 74px,
+      transparent 74px,
+      transparent 320px,
+      rgba(255,255,255,0.02) 320px,
+      rgba(255,255,255,0.02) 325px,
+      transparent 325px
+    ),
+    /* 树干竖线条纹 */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 120px,
+      rgba(255,255,255,0.015) 120px,
+      rgba(255,255,255,0.015) 122px
+    ),
+    /* 琥珀暖光 — 右下角 */
+    radial-gradient(ellipse 50% 40% at 85% 90%, rgba(196,135,74,0.12) 0%, transparent 60%),
+    /* 底部光晕 */
+    radial-gradient(ellipse 80% 35% at 50% 100%, rgba(45,94,63,0.35) 0%, transparent 60%),
+    /* 顶部冷光 */
+    radial-gradient(ellipse 70% 40% at 25% 0%, rgba(107,153,181,0.12) 0%, transparent 50%),
+    /* 主体背景 */
+    linear-gradient(175deg, var(--pine-deep) 0%, var(--pine) 40%, var(--spruce) 100%);
+  padding-top: calc(var(--nav-height) + var(--space-4xl));
+  padding-bottom: var(--space-4xl);
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Hero 雾霭层 */
+#hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    /* 雾霭条纹 */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 200px,
+      rgba(255,255,255,0.015) 200px,
+      rgba(255,255,255,0.015) 240px,
+      transparent 240px,
+      transparent 500px,
+      rgba(255,255,255,0.02) 500px,
+      rgba(255,255,255,0.02) 560px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hero 装饰性森林几何 — 多个树冠剪影 */
+#hero .hero-geo-layer {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#hero .hero-geo-1 {
+  top: 10%;
+  right: 3%;
+  width: 380px;
+  height: 560px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.025) 100%);
+  clip-path: polygon(50% 0%, 0% 100%, 20% 100%, 50% 25%, 80% 100%, 100% 100%);
+  opacity: 0.6;
+}
+
+#hero .hero-geo-2 {
+  top: 30%;
+  left: 2%;
+  width: 200px;
+  height: 320px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+#hero .hero-geo-3 {
+  bottom: 15%;
+  right: 20%;
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* 底部树影剪影层 */
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background:
+    /* 锯齿树冠线 */
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 30px,
+      rgba(255,255,255,0.03) 30px,
+      rgba(255,255,255,0.03) 32px
+    ),
+    linear-gradient(180deg, transparent 0%, rgba(7,20,12,0.4) 100%);
+  clip-path: polygon(
+    0% 80%, 3% 60%, 6% 75%, 10% 50%, 14% 70%,
+    18% 45%, 24% 65%, 28% 55%, 33% 40%, 38% 60%,
+    42% 48%, 47% 68%, 52% 38%, 57% 58%, 62% 45%,
+    67% 62%, 72% 42%, 77% 55%, 82% 48%, 87% 65%,
+    90% 50%, 94% 60%, 97% 52%, 100% 40%,
+    100% 100%, 0% 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hero 装饰竖线 */
+.hero-accent {
+  position: absolute;
+  top: calc(var(--nav-height) + var(--space-3xl));
+  left: var(--space-3xl);
+  width: 2px;
+  height: 200px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.3) 0%,
+    rgba(255,255,255,0.1) 40%,
+    rgba(255,255,255,0.05) 100%
+  );
+  border-radius: 1px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  text-shadow:
+    0 0 80px rgba(45,94,63,0.5),
+    0 0 160px rgba(45,94,63,0.25),
+    0 2px 40px rgba(0,0,0,0.4);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  max-width: 56ch;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 2.2;
+  font-weight: 300;
+}
+
+.data-point {
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--font-en);
+  font-feature-settings: "tnum";
+  font-size: 1.2em;
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.4),
+    0 0 40px rgba(196,135,74,0.3),
+    0 0 80px rgba(196,135,74,0.15);
+  position: relative;
+}
+
+/* 数据点底部光斑 */
+.data-point::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196,135,74,0.5), transparent);
+  pointer-events: none;
+}
+
+.hero-scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-4xl);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+.scroll-line {
+  width: 40px;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  position: relative;
+  animation: scrollPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.2; width: 40px; }
+  50% { opacity: 0.6; width: 60px; }
+}
+
+/* ============================================
+   Nav — 极简透明
+   ============================================ */
+#global-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: rgba(244,246,244,0.85);
+  backdrop-filter: blur(16px) saturate(0.8);
+  border-bottom: 1px solid transparent;
+  z-index: 100;
+  transition: background 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+#global-nav.scrolled {
+  background: rgba(244,246,244,0.95);
+  box-shadow: 0 1px 0 rgba(7,20,12,0.06);
+  border-bottom-color: rgba(7,20,12,0.06);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-xl);
+}
+
+.nav-brand {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--pine);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--pine);
+  border-bottom-color: var(--moss);
+}
+
+/* ============================================
+   Timeline — 浅灰绿底
+   ============================================ */
+#timeline {
+  background: var(--frost);
+}
+
+#timeline .section-title { color: var(--pine); }
+#timeline .section-title::before { background: var(--moss); }
+
+.chart-main {
+  width: 100%;
+  height: 420px;
+  margin-bottom: var(--space-2xl);
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 40px rgba(45,94,63,0.04),
+    0 0 80px rgba(45,94,63,0.02);
+  padding: var(--space-xl) var(--space-lg);
+  transition: box-shadow 0.5s ease;
+}
+
+.chart-main:hover {
+  box-shadow:
+    var(--shadow-md),
+    0 0 60px rgba(45,94,63,0.06),
+    0 0 120px rgba(45,94,63,0.03);
+}
+
+.milestone-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-lg);
+}
+
+.milestone-card {
+  background: var(--snow);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl) var(--space-md) var(--space-lg);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+}
+
+.milestone-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--moss);
+}
+
+.milestone-card .card-stripe {
+  height: 2px;
+  width: 24px;
+  margin: 0 auto var(--space-lg);
+  border-radius: 1px;
+}
+
+.milestone-card .year {
+  font-size: 1.8rem;
+  font-weight: 200;
+  color: var(--pine);
+  font-family: var(--font-en);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.milestone-card .event-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: var(--space-sm) 0;
+  letter-spacing: 0.02em;
+}
+
+.milestone-card .event-coverage {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--lichen);
+  font-family: var(--font-en);
+  margin-bottom: var(--space-xs);
+  display: inline-block;
+  border: 1px solid rgba(74,124,89,0.2);
+  padding: 2px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.03em;
+}
+
+.milestone-card .event-desc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.stripe-evergreen { background: var(--pine); }
+.stripe-meadow   { background: var(--moss); }
+.stripe-sky      { background: var(--glacier); }
+.stripe-earth    { background: var(--fog); }
+.stripe-autumn   { background: var(--amber); }
+
+/* ============================================
+   Charts — 图表数据区
+   ============================================ */
+#charts {
+  background:
+    radial-gradient(ellipse 40% 30% at 85% 15%, rgba(107,153,181,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 85%, rgba(45,94,63,0.04) 0%, transparent 50%),
+    var(--snow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰光斑 */
+#charts::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: 200px;
+  height: 200px;
+  border: 1px solid rgba(45,94,63,0.04);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 林间光斑纹理 — 浅色区共享 */
+#ecocases::before,
+#compare::before,
+#charts::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#charts::after {
+  bottom: 8%;
+  left: 5%;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(107,153,181,0.04);
+  border-radius: 50%;
+}
+
+#ecocases::before {
+  top: 12%;
+  left: 3%;
+  width: 160px;
+  height: 160px;
+  border: 1px solid rgba(45,94,63,0.05);
+  border-radius: 50%;
+}
+
+#compare::before {
+  bottom: 10%;
+  right: 6%;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(107,153,181,0.05);
+  border-radius: 50%;
+}
+
+.chart-large {
+  width: 100%;
+  height: 460px;
+  margin-bottom: var(--space-2xl);
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 60px rgba(45,94,63,0.05),
+    0 0 120px rgba(45,94,63,0.025);
+  padding: var(--space-xl) var(--space-lg);
+  transition: box-shadow 0.5s ease;
+}
+
+.chart-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.chart-card {
+  background: var(--snow);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 30px rgba(45,94,63,0.03);
+  padding: var(--space-xl) var(--space-lg);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.chart-card:hover {
+  box-shadow:
+    var(--shadow-md),
+    0 0 50px rgba(45,94,63,0.06);
+  border-color: var(--lichen);
+  transform: translateY(-2px);
+}
+
+.chart-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pine);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.chart-label::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--moss);
+  margin: var(--space-sm) auto 0;
+  border-radius: 1px;
+}
+
+.chart-small {
+  width: 100%;
+  height: 250px;
+}
+
+/* ============================================
+   Stats Banner — 核心数据横条
+   ============================================ */
+.stats-banner {
+  background:
+    linear-gradient(180deg, var(--pine) 0%, var(--spruce) 100%);
+  padding: var(--space-3xl) var(--space-2xl);
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* 背景纹理 */
+.stats-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 60px,
+      rgba(255,255,255,0.015) 60px,
+      rgba(255,255,255,0.015) 62px
+    ),
+    radial-gradient(ellipse 50% 30% at 80% 50%, rgba(196,135,74,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 20% 50%, rgba(107,153,181,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.stats-banner-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.stats-banner-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.stats-banner-num {
+  display: block;
+  font-size: 3rem;
+  font-weight: 300;
+  color: #fff;
+  font-family: var(--font-en);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 40px rgba(196,135,74,0.25),
+    0 0 80px rgba(196,135,74,0.1);
+}
+
+.stats-banner-unit {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+
+.stats-banner-label {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.06em;
+  font-weight: 300;
+}
+
+.stats-banner-divider {
+  width: 1px;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(255,255,255,0.12) 20%,
+    rgba(255,255,255,0.12) 80%,
+    transparent 100%
+  );
+  flex-shrink: 0;
+  align-self: stretch;
+  margin: var(--space-lg) 0;
+}
+
+/* ============================================
+   Shelterbelt — 三北防护林
+   ============================================ */
+/* Shelterbelt 背景全景图 */
+.shelter-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.shelter-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#shelterbelt {
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 20%, rgba(107,153,181,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(45,94,63,0.06) 0%, transparent 60%),
+    var(--snow);
+  position: relative;
+  overflow: hidden;
+}
+
+#shelterbelt .section-title { color: var(--pine); }
+#shelterbelt .section-title::before { background: var(--moss); }
+
+.shelter-layout {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: stretch;
+  margin-bottom: var(--space-2xl);
+}
+
+.shelter-chart {
+  flex: 6;
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.shelter-facts {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.fact-card {
+  flex: 1;
+  background: var(--snow);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.fact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--fog);
+}
+
+.fact-number {
+  font-size: 2.2rem;
+  font-weight: 200;
+  color: var(--pine);
+  font-family: var(--font-en);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.fact-number .fact-unit {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+
+.fact-label {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.06em;
+  font-weight: 300;
+}
+
+.shelter-story {
+  max-width: var(--body-max);
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 2;
+}
+
+.shelter-story strong {
+  color: var(--pine);
+  font-weight: 600;
+}
+
+/* 绿色长城装饰: 底部松树林 */
+.deco-greatwall-pines {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  opacity: 0.7;
+}
+
+/* 绿色长城装饰: 飞鸟群 */
+.deco-shelter-birds {
+  top: 8%;
+  right: 5%;
+  width: min(200px, 20vw);
+  height: auto;
+  aspect-ratio: 5/2;
+}
+
+/* ============================================
+   Map — 密林暗色主题（页面视觉锚点）
+   ============================================ */
+/* Map 背景远山图 */
+.map-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.map-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#map {
+  background:
+    /* 树干竖线 */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 150px,
+      rgba(255,255,255,0.012) 150px,
+      rgba(255,255,255,0.012) 151px
+    ),
+    /* 底部光 */
+    radial-gradient(ellipse 100% 40% at 50% 100%, rgba(45,94,63,0.3) 0%, transparent 60%),
+    /* 顶部光 */
+    radial-gradient(ellipse 50% 30% at 20% 0%, rgba(107,153,181,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, var(--pine) 0%, var(--pine-deep) 100%);
+  color: rgba(255, 255, 255, 0.9);
+  padding-top: calc(var(--space-section) + var(--space-2xl));
+  padding-bottom: calc(var(--space-section) + var(--space-2xl));
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰几何 */
+#map::before {
+  content: '';
+  position: absolute;
+  top: 60px;
+  right: 8%;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#map::after {
+  content: '';
+  position: absolute;
+  bottom: 80px;
+  left: 3%;
+  width: 100px;
+  height: 100px;
+  border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#map .section-title {
+  color: #fff;
+  font-weight: 300;
+}
+#map .section-title::before {
+  background: rgba(255,255,255,0.25);
+}
+
+#map .section-desc {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+}
+
+.map-layout {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: stretch;
+}
+
+.map-main {
+  flex: 8;
+  min-width: 0;
+  background: rgba(255,255,255,0.94);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.map-sidebar {
+  flex: 3;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.rank-block {
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: var(--space-xl);
+  backdrop-filter: blur(8px);
+}
+
+.rank-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.08em;
+}
+
+.rank-list {
+  list-style: none;
+  padding: 0;
+}
+
+.rank-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.85rem;
+}
+
+.rank-list .rank-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+
+.rank-list .rank-name {
+  flex: 1;
+  color: rgba(255,255,255,0.65);
+}
+
+.rank-list .rank-value {
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  font-family: var(--font-en);
+}
+
+.mini-bar {
+  width: 64px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  background: var(--lichen);
+  border-radius: 2px;
+}
+
+
+/* ============================================
+   EcoCases — 生态奇迹案例
+   ============================================ */
+#ecocases {
+  background:
+    radial-gradient(ellipse 50% 50% at 85% 15%, rgba(107,153,181,0.05) 0%, transparent 50%),
+    var(--snow);
+  position: relative;
+  overflow: hidden;
+}
+
+#ecocases .section-title { color: var(--pine); }
+#ecocases .section-title::before { background: var(--moss); }
+
+.ecocases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.ecocase-card {
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ecocase-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pine), var(--moss), var(--lichen));
+  opacity: 0.7;
+}
+
+.ecocase-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--moss);
+}
+
+.ecocase-name {
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--pine);
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+
+.ecocase-location {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-lg);
+}
+
+.ecocase-story {
+  flex: 1;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.85;
+  margin-bottom: var(--space-xl);
+  text-align: left;
+  text-indent: 2em;
+}
+
+.ecocase-metrics {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-lg);
+}
+
+.ecocase-metric {
+  text-align: center;
+  min-width: 120px;
+}
+
+.ecocase-metric-value {
+  font-size: 1.5rem;
+  font-weight: 200;
+  color: var(--moss);
+  font-family: var(--font-en);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  min-height: 2.1em;
+}
+
+.ecocase-metric-label {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: var(--space-xs);
+  letter-spacing: 0.05em;
+}
+
+.ecocase-honor {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--lichen);
+  border: 1px solid rgba(74,124,89,0.3);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: 100px;
+  letter-spacing: 0.06em;
+  min-width: 140px;
+  text-align: center;
+}
+
+/* 生态案例装饰: 松果 */
+.deco-pinecone-eco {
+  bottom: 5%;
+  right: 4%;
+  width: min(70px, 8vw);
+  height: auto;
+  aspect-ratio: 4/5;
+}
+
+/* ============================================
+   Compare — 国际对标
+   ============================================ */
+#compare {
+  background:
+    radial-gradient(ellipse 60% 30% at 15% 50%, rgba(107,153,181,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(45,94,63,0.03) 0%, transparent 50%),
+    var(--snow);
+  position: relative;
+  overflow: hidden;
+}
+
+.compare-layout {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: stretch;
+}
+
+.compare-chart {
+  flex: 6;
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.compare-highlights {
+  flex: 3;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.highlight-card {
+  padding: var(--space-xl);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.highlight-green::after { background: var(--moss); }
+.highlight-orange::after { background: var(--amber); }
+.highlight-blue::after { background: var(--glacier); }
+
+.highlight-card:hover::after { opacity: 1; }
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.highlight-green {
+  background: #ecf3ed;
+  border: 1px solid #d0ded2;
+}
+.highlight-orange {
+  background: #faf5ee;
+  border: 1px solid #e8dac8;
+}
+.highlight-blue {
+  background: #ecf0f5;
+  border: 1px solid #d0d8e5;
+}
+
+.highlight-number {
+  font-size: 2.5rem;
+  font-weight: 200;
+  color: var(--pine);
+  font-family: var(--font-en);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(45,94,63,0.08);
+}
+
+.highlight-orange .highlight-number {
+  color: var(--amber);
+  text-shadow: 0 0 30px rgba(196,135,74,0.2);
+}
+.highlight-blue .highlight-number {
+  color: var(--glacier);
+  text-shadow: 0 0 30px rgba(107,153,181,0.15);
+}
+
+.highlight-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: var(--space-sm) 0;
+  letter-spacing: 0.03em;
+}
+
+.highlight-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+
+/* ============================================
+   Carbon — 森林碳汇
+   ============================================ */
+#carbon {
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 30%, rgba(107,153,181,0.04) 0%, transparent 50%),
+    var(--frost);
+  position: relative;
+  overflow: hidden;
+}
+
+#carbon .section-title { color: var(--pine); }
+#carbon .section-title::before { background: var(--moss); }
+
+.carbon-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.carbon-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.carbon-highlight {
+  background: var(--snow);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-2xl) var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.carbon-highlight:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--glacier);
+}
+
+.carbon-big-num {
+  font-size: 2.5rem;
+  font-weight: 200;
+  color: var(--pine);
+  font-family: var(--font-en);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.carbon-highlight:nth-child(2) .carbon-big-num {
+  color: var(--glacier);
+}
+
+.carbon-highlight:nth-child(3) .carbon-big-num {
+  color: var(--moss);
+}
+
+.carbon-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: var(--space-sm) 0 var(--space-xs);
+  letter-spacing: 0.05em;
+}
+
+.carbon-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.carbon-chart {
+  width: 100%;
+  height: 380px;
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.carbon-note {
+  max-width: var(--body-max);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* 碳汇装饰: 鹿（右下角） */
+.deco-deer-carbon {
+  bottom: 4%;
+  right: 2%;
+  width: min(200px, 18vw);
+  height: auto;
+  aspect-ratio: 6/5;
+}
+
+/* ============================================
+   Future — 数字化绿色
+   ============================================ */
+#future {
+  background:
+    linear-gradient(180deg, var(--frost) 0%, var(--snow) 100%);
+}
+
+.future-layout {
+  display: flex;
+  gap: var(--space-2xl);
+  align-items: stretch;
+}
+
+.ant-forest-card {
+  flex: 5;
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  padding: var(--space-3xl) var(--space-2xl);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-icon {
+  margin-bottom: var(--space-md);
+  opacity: 0.7;
+}
+
+.ant-forest-card h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--pine);
+  margin: var(--space-md) 0 var(--space-sm);
+  letter-spacing: 0.04em;
+}
+
+.ant-desc {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2xl);
+  font-weight: 300;
+}
+
+.ant-stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2xl);
+}
+
+.ant-stat-num {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 200;
+  color: var(--moss);
+  font-family: var(--font-en);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.ant-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.06em;
+}
+
+/* 蚂蚁森林实景图集 */
+.ant-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+
+.ant-gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ant-gallery-item:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 8px 30px rgba(7,20,12,0.2),
+    0 0 0 2px rgba(45,94,63,0.25);
+}
+
+.ant-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.7) brightness(1.05);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.ant-gallery-item:hover img {
+  filter: saturate(1) brightness(1.1);
+  transform: scale(1.06);
+}
+
+/* 绿色蒙版 — 使图片与森林冷色调融合 */
+.ant-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(13,40,24,0.18) 0%,
+      rgba(13,40,24,0.06) 40%,
+      rgba(7,20,12,0.25) 100%
+    );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.ant-gallery-item:hover .ant-gallery-overlay {
+  opacity: 0.5;
+}
+
+.future-mini-cards {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.future-mini {
+  background: var(--snow);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-xl);
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.future-mini:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--fog);
+}
+
+.future-mini h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--pine);
+  margin: var(--space-sm) 0;
+  letter-spacing: 0.04em;
+}
+
+.future-mini p {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ============================================
+   Ending — 墨色尾声
+   ============================================ */
+/* Ending 背景密林图 */
+.ending-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ending-bg-image svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ending {
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 0%, rgba(45,94,63,0.2) 0%, transparent 50%),
+    linear-gradient(180deg, var(--pine-deep) 0%, #020804 100%);
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  padding: var(--space-section) var(--space-3xl);
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 树冠剪影装饰 */
+#ending::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background:
+    linear-gradient(180deg, var(--pine) 0%, transparent 100%);
+  clip-path: polygon(
+    0% 100%, 5% 70%, 10% 85%, 15% 55%, 20% 75%,
+    25% 45%, 30% 65%, 35% 50%, 40% 70%, 45% 40%,
+    50% 60%, 55% 48%, 60% 68%, 65% 35%, 70% 58%,
+    75% 45%, 80% 62%, 85% 38%, 90% 55%, 95% 42%, 100% 50%,
+    100% 100%
+  );
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+#ending::after {
+  content: '';
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ending-quote {
+  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 200;
+  font-style: italic;
+  opacity: 0.9;
+  margin-bottom: var(--space-2xl);
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+.ending-divider {
+  width: 48px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 auto var(--space-2xl);
+}
+
+.ending-text {
+  font-size: 1rem;
+  line-height: 2.3;
+  opacity: 0.5;
+  max-width: 560px;
+  margin: 0 auto var(--space-2xl);
+  text-wrap: balance;
+  font-weight: 300;
+}
+
+.ending-keywords {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.ending-keywords span:first-child { color: var(--amber); }
+.ending-keywords span:last-child { color: var(--glacier); }
+
+.kw-dot {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+#data-sources {
+  background: #020804;
+  padding: var(--space-xl) var(--space-3xl);
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#data-sources .sources-inner {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.8;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================
+   森林装饰元素
+   ============================================ */
+.deco-el {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+.deco-el svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hero: 雄鹿 — 右下角 */
+.deco-deer-hero {
+  bottom: 4%;
+  right: 3%;
+  width: min(280px, 28vw);
+  height: auto;
+  aspect-ratio: 10/9;
+}
+
+/* Hero: 飞鸟 — 左上角远处 */
+.deco-birds-hero {
+  top: 15%;
+  left: 6%;
+  width: min(180px, 18vw);
+  height: auto;
+  aspect-ratio: 3/2;
+}
+
+/* Timeline: 蘑菇 — 底部中央 */
+.deco-mushrooms {
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(180px, 22vw);
+  height: auto;
+  aspect-ratio: 5/3;
+}
+
+/* Charts: 瞭望塔 — 右侧巨幅近景（占整个section高度的80%） */
+.deco-tower {
+  top: 10%;
+  right: 0;
+  width: min(200px, 18vw);
+  height: 80%;
+  max-height: 600px;
+}
+.deco-tower svg {
+  height: 100%;
+  width: auto;
+}
+
+/* Map: 熊 — 左下角（侧身行走） */
+.deco-bear {
+  bottom: 2%;
+  left: 1%;
+  width: min(340px, 26vw);
+  height: auto;
+  aspect-ratio: 18/11;
+}
+
+/* Map: 松林+月 — 右上角 */
+.deco-pines-dark {
+  top: 6%;
+  right: 1%;
+  width: min(320px, 26vw);
+  height: auto;
+  aspect-ratio: 15/8;
+}
+
+/* Compare: 飞鹰 — 顶部右侧 */
+.deco-eagle {
+  top: 4%;
+  right: 4%;
+  width: min(200px, 20vw);
+  height: auto;
+  aspect-ratio: 2/1;
+}
+
+/* Ending: 篝火 — 底部中央 */
+.deco-campfire {
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(170px, 18vw);
+  height: auto;
+  aspect-ratio: 8/9;
+}
+
+/* === 装饰元素淡入（IntersectionObserver触发） === */
+section.in-view .deco-el {
+  opacity: 1;
+}
+
+/* ============================================
+   飘落树叶 Canvas
+   ============================================ */
+#leaves-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   滚动进度环
+   ============================================ */
+#scroll-progress {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 90;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+#scroll-progress.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#scroll-progress svg {
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(7,20,12,0.25));
+}
+
+#progress-ring {
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+/* ============================================
+   省份点击浮层
+   ============================================ */
+.province-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(7,20,12,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.province-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.province-popup-inner {
+  background: var(--snow);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.province-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.province-popup-close:hover {
+  background: var(--frost);
+}
+
+.popup-province-name {
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--pine);
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.06em;
+}
+
+.popup-big-number {
+  margin-bottom: var(--space-xl);
+}
+
+.popup-number-value {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 200;
+  color: var(--moss);
+  font-family: var(--font-en);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.popup-number-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: var(--space-sm);
+  letter-spacing: 0.08em;
+}
+
+.popup-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.popup-stat {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  background: var(--frost);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.03em;
+}
+
+.popup-no-data {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  padding: var(--space-xl) 0;
+}
+
+/* ============================================
+   数字计数器动画
+   ============================================ */
+@keyframes counterGlow {
+  0%, 100% { text-shadow: 0 0 20px rgba(45,94,63,0.1); }
+  50% { text-shadow: 0 0 40px rgba(45,94,63,0.2); }
+}
+
+.counter-animated {
+  animation: counterGlow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   入场动画
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chart-reveal {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.chart-reveal.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .chart-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  html { scroll-behavior: auto; }
+}
+
+/* ============================================
+   Tablet
+   ============================================ */
+@media (max-width: 1024px) {
+  section {
+    padding: var(--space-4xl) var(--space-xl);
+  }
+
+  #map {
+    padding-top: var(--space-4xl);
+    padding-bottom: var(--space-4xl);
+  }
+
+  .milestone-cards { grid-template-columns: repeat(3, 1fr); }
+  .chart-grid-3 { grid-template-columns: 1fr; }
+  .map-layout { flex-direction: column; }
+  .map-main { height: 400px; }
+  .compare-layout { flex-direction: column; }
+  .future-layout { flex-direction: column; }
+  .shelter-layout { flex-direction: column; }
+  .shelter-chart { height: 360px; }
+  .ecocases-grid { grid-template-columns: 1fr 1fr; }
+  .carbon-chart { height: 320px; }
+
+  .stats-banner-inner { flex-wrap: wrap; gap: 0; }
+  .stats-banner-divider { display: none; }
+  .stats-banner-item { flex: 1 1 45%; padding: var(--space-md); }
+  .section-divider { height: 36px; }
+  .section-divider.bottom { height: 48px; }
+
+  .nav-links { gap: var(--space-md); }
+  .nav-links a { font-size: 0.7rem; }
+}
+
+/* ============================================
+   Mobile
+   ============================================ */
+@media (max-width: 640px) {
+  section {
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  #map {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .hero-title { font-size: 2.4rem; }
+  .hero-accent { display: none; }
+  #hero::before, #hero::after { opacity: 0.5; }
+
+  .hero-lead { font-size: 0.9rem; }
+  .hero-scroll-hint { margin-top: var(--space-2xl); }
+
+  .milestone-cards { grid-template-columns: 1fr; }
+  .ant-stats { flex-direction: column; gap: var(--space-md); }
+  .ant-gallery { grid-template-columns: 1fr 1fr; }
+  .ecocases-grid { grid-template-columns: 1fr; }
+  .shelter-facts { flex-direction: column; }
+  .carbon-highlights { grid-template-columns: 1fr; gap: var(--space-sm); }
+
+  .chart-main { height: 320px; }
+  .chart-large { height: 340px; }
+  .map-main { height: 400px; }
+  .shelter-chart { height: 300px; }
+  .carbon-chart { height: 300px; }
+
+  .nav-inner { padding: 0 var(--space-md); }
+
+  .nav-links {
+    gap: var(--space-sm);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 0.7rem; white-space: nowrap; flex-shrink: 0; }
+  .nav-brand { font-size: 0.8rem; }
+
+  .ending-quote { font-size: 1.3rem; }
+  .stats-banner-item { flex: 1 1 100%; padding: var(--space-sm) var(--space-md); }
+  .stats-banner-num { font-size: 2.2rem; }
+}

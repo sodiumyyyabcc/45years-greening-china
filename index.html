@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>45年植此青绿 — 中国全民义务植树的数据变迁</title>
+  <meta name="description" content="从8.6%到超过25%的森林覆盖率，175亿人次参与的绿色长征——数据新闻作品，聚焦中国全民义务植树45年数据变迁。">
+  <!-- 字体：纯本地系统字体栈，无需外网 -->
+  <!-- 阿里巴巴普惠体 → 思源黑体 → 微软雅黑 → 系统默认 -->
+  <style>
+    @font-face {
+      font-family: 'Inter-fallback';
+      src: local('Segoe UI'), local('Arial');
+    }
+  </style>
+  <!-- ECharts (本地) -->
+  <script src="assets/js/echarts.min.js"></script>
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <!-- 飘落树叶粒子 -->
+  <canvas id="leaves-canvas" aria-hidden="true"></canvas>
+
+  <!-- 滚动进度指示器 -->
+  <div id="scroll-progress" aria-label="页面滚动进度" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true">
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+      <circle id="progress-ring" cx="20" cy="20" r="17" fill="none" stroke="#4a7c59" stroke-width="1.5"
+              stroke-dasharray="106.8" stroke-dashoffset="106.8" stroke-linecap="round"
+              transform="rotate(-90 20 20)"/>
+    </svg>
+  </div>
+
+  <!-- 导航 -->
+  <nav id="global-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">45年植此青绿</a>
+      <div class="nav-links">
+        <a href="#timeline">绿色长征</a>
+        <a href="#charts">绿色见证</a>
+        <a href="#shelterbelt">绿色长城</a>
+        <a href="#map">绿色版图</a>
+        <a href="#ecocases">大地回春</a>
+        <a href="#compare">世界坐标</a>
+        <a href="#carbon">绿色碳库</a>
+        <a href="#future">指尖上的绿色</a>
+        <a href="#ending">结语</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section id="hero">
+      <!-- 背景图：多层松林全景 -->
+      <div class="hero-bg-image" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <!-- 天空层 — 冷蓝灰渐变 -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a1a14"/>
+              <stop offset="40%" stop-color="#0f2218"/>
+              <stop offset="100%" stop-color="#173020"/>
+            </linearGradient>
+            <linearGradient id="fogGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(107,153,181,0.06)"/>
+              <stop offset="100%" stop-color="rgba(107,153,181,0)"/>
+            </linearGradient>
+            <linearGradient id="fogGrad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(13,40,24,0.5)"/>
+              <stop offset="100%" stop-color="rgba(13,40,24,0)"/>
+            </linearGradient>
+            <radialGradient id="moonGlow" cx="0.18" cy="0.15" r="0.25">
+              <stop offset="0%" stop-color="rgba(180,200,210,0.08)"/>
+              <stop offset="60%" stop-color="rgba(180,200,210,0.02)"/>
+              <stop offset="100%" stop-color="rgba(180,200,210,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- 天空 -->
+          <rect width="1440" height="900" fill="url(#skyGrad)"/>
+          <!-- 月光光晕 -->
+          <rect width="1440" height="900" fill="url(#moonGlow)"/>
+          <!-- 远山层1 — 最远最淡 -->
+          <path d="M0 420 Q60 360 150 380 Q220 350 300 370 Q360 340 440 360 Q520 320 600 350 Q680 330 760 340 Q840 310 920 335 Q1000 315 1100 340 Q1180 325 1260 345 Q1340 330 1440 355 L1440 900 L0 900Z"
+                fill="rgba(45,60,55,0.2)"/>
+          <!-- 远山层2 — 次远 -->
+          <path d="M0 480 Q80 430 180 450 Q260 410 350 440 Q420 400 500 425 Q580 390 670 420 Q740 395 830 415 Q900 385 980 410 Q1060 390 1150 415 Q1230 395 1320 420 Q1390 405 1440 430 L1440 900 L0 900Z"
+                fill="rgba(30,45,38,0.3)"/>
+          <!-- 远松林 — 细碎锯齿 -->
+          <path d="M0 520 L15 490 L20 520 L35 485 L42 520 L55 475 L63 520 L78 470 L85 520 L98 465 L105 520 L120 460 L128 520 L142 455 L150 520 L165 448 L172 520 L188 452 L195 520 L210 445 L218 520 L235 450 L242 520 L258 442 L265 520 L280 448 L288 520 L305 455 L312 520 L328 445 L335 520 L352 450 L360 520 L375 440 L382 520 L398 448 L405 520 L420 438 L428 520 L445 445 L452 520 L468 435 L475 520 L490 442 L498 520 L515 448 L522 520 L538 438 L545 520 L560 445 L568 520 L585 450 L592 520 L608 440 L615 520 L632 448 L640 520 L655 435 L662 520 L678 445 L685 520 L700 432 L708 520 L725 440 L732 520 L748 450 L755 520 L770 438 L778 520 L795 445 L802 520 L818 435 L825 520 L840 448 L848 520 L865 440 L872 520 L888 450 L895 520 L910 442 L918 520 L935 448 L942 520 L958 438 L965 520 L980 445 L988 520 L1005 450 L1012 520 L1028 440 L1035 520 L1050 448 L1058 520 L1075 438 L1082 520 L1098 445 L1105 520 L1120 435 L1128 520 L1145 442 L1152 520 L1168 450 L1175 520 L1190 440 L1198 520 L1215 448 L1222 520 L1238 438 L1245 520 L1260 445 L1268 520 L1285 450 L1292 520 L1308 440 L1315 520 L1330 448 L1338 520 L1355 455 L1362 520 L1380 445 L1388 520 L1405 448 L1412 520 L1440 455 L1440 900 L0 900Z"
+                fill="rgba(18,32,24,0.5)"/>
+          <!-- 雾霭层 -->
+          <rect x="0" y="420" width="1440" height="480" fill="url(#fogGrad2)" opacity="0.6"/>
+          <!-- 中景松林 — 较大的树 -->
+          <g fill="rgba(12,24,16,0.7)">
+            <polygon points="20,580 30,480 40,580 35,580 48,450 55,580 50,580 60,520 68,580"/><polygon points="70,580 82,470 90,580 85,580 98,440 105,580 100,580 112,500 118,580"/><polygon points="125,580 138,460 146,580 140,580 152,430 160,580 155,580 168,490 174,580"/><polygon points="180,580 194,475 202,580 196,580 208,445 216,580 212,580 224,505 230,580"/><polygon points="240,580 252,465 260,580 255,580 268,435 275,580 270,580 282,495 288,580"/><polygon points="295,580 310,455 318,580 312,580 325,425 332,580 328,580 340,485 346,580"/><polygon points="355,580 368,470 376,580 370,580 382,440 390,580 385,580 398,500 404,580"/><polygon points="415,580 428,460 436,580 430,580 442,430 450,580 445,580 458,490 464,580"/><polygon points="475,580 490,450 498,580 492,580 505,420 512,580 508,580 520,480 526,580"/><polygon points="535,580 548,465 556,580 550,580 562,435 570,580 565,580 578,495 584,580"/><polygon points="595,580 610,455 618,580 612,580 625,425 632,580 628,580 640,485 646,580"/><polygon points="655,580 668,470 676,580 670,580 682,440 690,580 685,580 698,500 704,580"/><polygon points="715,580 730,460 738,580 732,580 745,430 752,580 748,580 760,490 766,580"/><polygon points="775,580 788,475 796,580 790,580 802,445 810,580 805,580 818,505 824,580"/><polygon points="835,580 850,455 858,580 852,580 865,425 872,580 868,580 880,485 886,580"/><polygon points="895,580 908,470 916,580 910,580 922,440 930,580 925,580 938,500 944,580"/><polygon points="955,580 970,460 978,580 972,580 985,430 992,580 988,580 1000,490 1006,580"/><polygon points="1015,580 1028,465 1036,580 1030,580 1042,435 1050,580 1045,580 1058,495 1064,580"/><polygon points="1075,580 1090,455 1098,580 1092,580 1105,425 1112,580 1108,580 1120,485 1126,580"/><polygon points="1135,580 1148,470 1156,580 1150,580 1162,440 1170,580 1165,580 1178,500 1184,580"/><polygon points="1195,580 1210,460 1218,580 1212,580 1225,430 1232,580 1228,580 1240,490 1246,580"/><polygon points="1255,580 1268,475 1276,580 1270,580 1282,445 1290,580 1285,580 1298,505 1304,580"/><polygon points="1315,580 1330,455 1338,580 1332,580 1345,425 1352,580 1348,580 1360,485 1366,580"/><polygon points="1375,580 1390,465 1398,580 1392,580 1405,435 1412,580 1408,580 1420,495 1428,580"/>
+          </g>
+          <!-- 前景大树 — 深色大松树 -->
+          <g fill="rgba(6,16,10,0.85)">
+            <polygon points="0,700 40,450 55,500 70,420 85,520 100,410 120,540 135,430 150,560 165,440 180,700"/><polygon points="130,700 170,460 185,510 200,430 215,530 230,415 250,550 265,440 280,570 295,450 310,700"/><polygon points="280,700 315,470 330,520 345,440 360,540 375,425 395,560 410,445 425,580 440,460 455,700"/><polygon points="430,700 465,455 480,505 495,425 510,525 525,410 545,545 560,435 575,565 590,450 605,700"/><polygon points="580,700 615,465 630,515 645,435 660,535 675,420 695,555 710,445 725,575 740,455 755,700"/><polygon points="730,700 762,470 777,520 792,440 807,540 822,425 842,560 857,448 872,580 887,460 902,700"/><polygon points="880,700 912,455 927,505 942,425 957,525 972,410 992,545 1007,438 1022,570 1037,450 1052,700"/><polygon points="1030,700 1062,465 1077,515 1092,435 1107,535 1122,418 1142,552 1157,442 1172,572 1187,455 1202,700"/><polygon points="1180,700 1215,470 1230,520 1245,440 1260,540 1275,425 1295,555 1310,445 1325,580 1340,455 1355,700"/><polygon points="1330,700 1365,460 1380,510 1395,430 1410,530 1425,415 1440,550 1455,440 1470,570 1485,455 1500,700"/>
+          </g>
+          <!-- 地面雾 -->
+          <rect x="0" y="600" width="1440" height="300" fill="url(#fogGrad2)" opacity="0.4"/>
+          <!-- 底部树干纹理 -->
+          <g stroke="rgba(6,16,10,0.5)" stroke-width="2">
+            <line x1="60" y1="500" x2="60" y2="900"/><line x1="180" y1="480" x2="180" y2="900"/>
+            <line x1="320" y1="490" x2="320" y2="900"/><line x1="470" y1="470" x2="470" y2="900"/>
+            <line x1="620" y1="485" x2="620" y2="900"/><line x1="770" y1="475" x2="770" y2="900"/>
+            <line x1="920" y1="480" x2="920" y2="900"/><line x1="1070" y1="465" x2="1070" y2="900"/>
+            <line x1="1220" y1="475" x2="1220" y2="900"/><line x1="1380" y1="460" x2="1380" y2="900"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-geo-layer hero-geo-1" aria-hidden="true"></div>
+      <div class="hero-geo-layer hero-geo-2" aria-hidden="true"></div>
+      <div class="hero-geo-layer hero-geo-3" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-accent"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">从8.6%到25.09%<br>七十六年中国森林<br>覆盖率的生态跃迁</h1>
+          <p class="hero-subtitle">中国全民义务植树的数据变迁</p>
+          <p class="hero-lead">
+            45年后的今天，全国森林覆盖率从建国初期的 <strong class="data-point" data-counter="8.6" data-suffix="%">8.6%</strong> 跃升至 <strong class="data-point" data-counter="25.09" data-suffix="%">25.09%</strong>，累计 <strong class="data-point" data-counter="175" data-suffix="亿人次">175亿人次</strong> 参与义务植树，种下 <strong class="data-point" data-counter="781" data-suffix="亿株">781亿株</strong> 树木，人工林面积 <strong class="data-point" data-counter="9240.87" data-suffix="万公顷">9,240.87万公顷</strong>，稳居世界第一。这不是一组冰冷的数字——这是几代人的青春、亿万双手的接力，是一场跨越半个多世纪的绿色长征。
+          </p>
+          <div class="hero-scroll-hint">
+            <span class="scroll-line"></span>
+            <span class="scroll-text">向下滚动，探索数据背后的故事</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero装饰: 雄鹿 -->
+      <div class="deco-el deco-deer-hero" aria-hidden="true">
+        <svg viewBox="0 0 200 180" fill="none">
+          <g stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M85 52 L70 32 L58 18"/><path d="M70 32 L65 16"/><path d="M85 52 L82 28 L88 14"/>
+            <path d="M95 50 L108 28 L120 16"/><path d="M108 28 L115 14"/><path d="M95 50 L100 32 L95 18"/>
+            <path d="M95 55 Q90 65 78 78 Q85 80 95 78 Q105 80 112 78 Q100 65 95 55Z"/>
+            <path d="M95 55 Q90 40 85 52"/><ellipse cx="92" cy="62" rx="8" ry="14"/>
+            <line x1="80" y1="82" x2="76" y2="110"/><line x1="76" y1="110" x2="72" y2="112"/>
+            <line x1="88" y1="82" x2="86" y2="110"/><line x1="86" y1="110" x2="82" y2="112"/>
+            <line x1="100" y1="82" x2="102" y2="110"/><line x1="102" y1="110" x2="106" y2="112"/>
+            <line x1="108" y1="80" x2="112" y2="108"/><line x1="112" y1="108" x2="116" y2="110"/>
+          </g>
+          <g stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M155 78 Q149 68 145 78"/><ellipse cx="151" cy="82" rx="6" ry="10"/>
+            <line x1="143" y1="94" x2="139" y2="112"/><line x1="151" y1="94" x2="150" y2="112"/>
+            <line x1="157" y1="92" x2="159" y2="110"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Hero装饰: 飞鸟 -->
+      <div class="deco-el deco-birds-hero" aria-hidden="true">
+        <svg viewBox="0 0 120 80" fill="none">
+          <g stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 20 Q16 12 22 20"/><path d="M40 10 Q46 4 52 10"/>
+            <path d="M70 18 Q74 12 78 18"/><path d="M28 35 Q32 28 36 35"/>
+            <path d="M55 30 Q60 24 65 30"/><path d="M90 8 Q94 4 98 8"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <!-- Section 2: Timeline -->
+    <section id="timeline" class="alt-bg">
+      <div class="container">
+        <h2 class="section-title">群山之痛：1949年的绿色家底</h2>
+        <p class="section-desc">1949年，新中国面对的不只是百废待兴的工业与农业——还有大片荒芜的土地。彼时全国森林覆盖率仅8.6%，黄土高原沟壑纵横、水土流失严重，北方沙区"沙进人退"、沙逼民迁，华北平原风沙蔽日。据不完全统计，当时的森林面积约0.8亿公顷，人均森林面积不足世界平均水平的五分之一。这片土地太需要一场绿色革命了。</p>
+
+        <div id="chart-timeline" class="chart-main"></div>
+
+        <div class="milestone-cards" id="milestone-cards">
+        </div>
+      </div>
+
+      <!-- Timeline装饰: 地面蘑菇+小草 -->
+      <div class="deco-el deco-mushrooms" aria-hidden="true">
+        <svg viewBox="0 0 100 60" fill="none">
+          <g stroke="rgba(13,40,24,0.14)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M25 50 Q25 35 25 30"/><path d="M15 30 Q25 20 35 30" fill="rgba(13,40,24,0.06)"/>
+            <path d="M50 50 Q50 38 50 35"/><path d="M40 35 Q50 28 60 35" fill="rgba(13,40,24,0.06)"/>
+            <path d="M72 50 Q72 40 72 36"/><path d="M64 36 Q72 30 80 36" fill="rgba(13,40,24,0.06)"/>
+            <path d="M10 52 Q13 48 16 52"/><path d="M38 52 Q41 46 44 52"/>
+            <path d="M62 52 Q65 47 68 52"/><path d="M86 52 Q89 48 92 52"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <!-- Section 3: Charts -->
+    <section id="charts">
+      <div class="container">
+        <h2 class="section-title">数据见证：增长的绿色版图</h2>
+        <p class="section-desc">那孱弱的"绿色家底"——8.6%的森林覆盖率——意味着什么？意味着黄土高原每年将16亿吨泥沙送入黄河，意味着北方沙漠每年以2,000平方公里的速度吞噬家园。但中国人从来不信命。从1981年到2000年，全国森林覆盖率从12%攀升至18.2%，提高了6个百分点——但这远远不够，中国的荒漠化土地高达267万平方公里。一场更大规模、更系统化的国家行动正在酝酿。</p>
+
+        <div id="chart-coverage-main" class="chart-large"></div>
+
+        <div class="chart-grid-3">
+          <div class="chart-card">
+            <h3 class="chart-label">累计义务植树参与人次</h3>
+            <div id="chart-participants" class="chart-small"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-label">城市建成区绿化覆盖率</h3>
+            <div id="chart-urban" class="chart-small"></div>
+          </div>
+          <div class="chart-card">
+            <h3 class="chart-label">人工林面积国际对比</h3>
+            <div id="chart-plantation" class="chart-small"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts装饰: 瞭望塔（右侧·巨幅近景） -->
+      <div class="deco-el deco-tower" aria-hidden="true">
+        <svg viewBox="0 0 200 600" fill="none" preserveAspectRatio="xMaxYMid slice">
+          <g stroke="rgba(13,40,24,0.12)" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 四根主柱 -->
+            <line x1="30" y1="60" x2="15" y2="580" stroke-width="2.5"/>
+            <line x1="85" y1="60" x2="82" y2="580" stroke-width="2.5"/>
+            <line x1="115" y1="60" x2="118" y2="580" stroke-width="2.5"/>
+            <line x1="170" y1="60" x2="185" y2="580" stroke-width="2.5"/>
+            <!-- 横梁 -->
+            <line x1="20" y1="580" x2="180" y2="580" stroke-width="2"/>
+            <line x1="22" y1="480" x2="178" y2="480" stroke-width="1.5"/>
+            <line x1="25" y1="380" x2="175" y2="380" stroke-width="1.5"/>
+            <line x1="27" y1="280" x2="173" y2="280" stroke-width="1.5"/>
+            <line x1="28" y1="180" x2="172" y2="180" stroke-width="1.5"/>
+            <line x1="30" y1="100" x2="170" y2="100" stroke-width="1.5"/>
+            <!-- 交叉支撑 X -->
+            <line x1="28" y1="180" x2="172" y2="280" stroke-width="1"/>
+            <line x1="172" y1="180" x2="28" y2="280" stroke-width="1"/>
+            <line x1="27" y1="280" x2="173" y2="380" stroke-width="1"/>
+            <line x1="173" y1="280" x2="27" y2="380" stroke-width="1"/>
+            <line x1="25" y1="380" x2="175" y2="480" stroke-width="1"/>
+            <line x1="175" y1="380" x2="25" y2="480" stroke-width="1"/>
+            <line x1="22" y1="480" x2="178" y2="580" stroke-width="1"/>
+            <line x1="178" y1="480" x2="22" y2="580" stroke-width="1"/>
+            <!-- 瞭望平台 -->
+            <rect x="10" y="54" width="180" height="10" rx="3" stroke-width="2"/>
+            <rect x="18" y="40" width="164" height="16" rx="3" stroke-width="2"/>
+            <line x1="10" y1="60" x2="190" y2="60" stroke-width="0.8"/>
+            <!-- 栏杆 -->
+            <line x1="20" y1="40" x2="20" y2="30" stroke-width="1.5"/>
+            <line x1="60" y1="40" x2="60" y2="30" stroke-width="1.5"/>
+            <line x1="100" y1="40" x2="100" y2="30" stroke-width="1.5"/>
+            <line x1="140" y1="40" x2="140" y2="30" stroke-width="1.5"/>
+            <line x1="180" y1="40" x2="180" y2="30" stroke-width="1.5"/>
+            <line x1="18" y1="30" x2="182" y2="30" stroke-width="1.5"/>
+            <!-- 屋顶 -->
+            <path d="M8 30 L35 0 L100 -15 L165 0 L192 30" stroke-width="2" fill="rgba(13,40,24,0.03)"/>
+            <line x1="100" y1="-15" x2="100" y2="30" stroke-width="0.8"/>
+            <!-- 旗杆 -->
+            <line x1="100" y1="-15" x2="100" y2="-40" stroke-width="1"/>
+            <path d="M100 -40 L100 -50 L115 -45 L100 -42" stroke-width="0.6" fill="rgba(13,40,24,0.04)"/>
+            <!-- 梯子 -->
+            <line x1="52" y1="90" x2="52" y2="580" stroke-width="1.2"/>
+            <line x1="40" y1="110" x2="52" y2="110" stroke-width="0.8"/>
+            <line x1="40" y1="145" x2="52" y2="145" stroke-width="0.8"/>
+            <line x1="40" y1="180" x2="52" y2="180" stroke-width="0.8"/>
+            <line x1="40" y1="215" x2="52" y2="215" stroke-width="0.8"/>
+            <line x1="40" y1="250" x2="52" y2="250" stroke-width="0.8"/>
+            <line x1="40" y1="285" x2="52" y2="285" stroke-width="0.8"/>
+            <line x1="40" y1="320" x2="52" y2="320" stroke-width="0.8"/>
+            <line x1="40" y1="355" x2="52" y2="355" stroke-width="0.8"/>
+            <line x1="40" y1="390" x2="52" y2="390" stroke-width="0.8"/>
+            <line x1="40" y1="425" x2="52" y2="425" stroke-width="0.8"/>
+            <line x1="40" y1="460" x2="52" y2="460" stroke-width="0.8"/>
+            <!-- 基座 -->
+            <rect x="8" y="575" width="184" height="8" rx="2" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <!-- Section 4: 三北防护林 -->
+    <section id="shelterbelt">
+      <!-- 背景图：绿色长城全景 -->
+      <div class="shelter-bg-image" aria-hidden="true">
+        <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="shelterSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8ede9"/><stop offset="100%" stop-color="#f4f6f4"/>
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="700" fill="url(#shelterSky)"/>
+          <!-- 远山 — 极淡 -->
+          <path d="M0 300 Q200 250 400 270 Q600 230 800 260 Q1000 240 1200 255 Q1350 250 1440 265 L1440 700 L0 700Z"
+                fill="rgba(160,180,170,0.25)"/>
+          <!-- 中景山 -->
+          <path d="M0 340 Q180 300 360 320 Q540 280 720 310 Q900 290 1080 305 Q1260 295 1440 310 L1440 700 L0 700Z"
+                fill="rgba(140,165,155,0.3)"/>
+          <!-- 防护林带 — 整齐排列的树 -->
+          <g fill="rgba(13,40,24,0.12)">
+            <polygon points="0,420 12,350 24,420 18,420 30,370 42,420 36,420 48,360 60,420 54,420 66,375 78,420 72,420 84,365 96,420 90,420 102,370 114,420 108,420 120,355 132,420"/><polygon points="130,420 145,345 158,420 152,420 164,365 178,420 172,420 184,355 198,420 192,420 204,370 218,420 212,420 224,360 238,420 232,420 244,375 258,420 252,420 264,365 278,420"/><polygon points="275,420 290,350 304,420 298,420 310,370 324,420 318,420 330,360 344,420 338,420 350,375 364,420 358,420 370,365 384,420 378,420 390,370 404,420 398,420 410,355 424,420"/><polygon points="420,420 435,345 448,420 442,420 454,368 468,420 462,420 474,358 488,420 482,420 494,372 508,420 502,420 514,362 528,420 522,420 534,375 548,420 542,420 554,365 568,420"/><polygon points="565,420 580,350 594,420 588,420 600,370 614,420 608,420 620,360 634,420 628,420 640,375 654,420 648,420 660,365 674,420 668,420 680,370 694,420 688,420 700,355 714,420"/><polygon points="710,420 725,345 738,420 732,420 744,365 758,420 752,420 764,358 778,420 772,420 784,372 798,420 792,420 804,362 818,420 812,420 824,375 838,420 832,420 844,368 858,420"/><polygon points="855,420 870,350 884,420 878,420 890,370 904,420 898,420 910,360 924,420 918,420 930,375 944,420 938,420 950,365 964,420 958,420 970,370 984,420 978,420 990,355 1004,420"/><polygon points="1000,420 1015,348 1028,420 1022,420 1034,368 1048,420 1042,420 1054,358 1068,420 1062,420 1074,372 1088,420 1082,420 1094,362 1108,420 1102,420 1114,375 1128,420 1122,420 1134,365 1148,420"/><polygon points="1145,420 1160,350 1174,420 1168,420 1180,370 1194,420 1188,420 1200,360 1214,420 1208,420 1220,375 1234,420 1228,420 1240,365 1254,420 1248,420 1260,370 1274,420 1268,420 1280,355 1294,420"/><polygon points="1290,420 1305,345 1318,420 1312,420 1324,368 1338,420 1332,420 1344,358 1358,420 1352,420 1364,372 1378,420 1372,420 1384,362 1398,420 1392,420 1404,375 1418,420 1412,420 1424,368 1440,420"/>
+          </g>
+          <!-- 前景树 — 较大较深 -->
+          <g fill="rgba(13,40,24,0.18)">
+            <polygon points="0,550 30,440 45,500 60,430 75,520 90,440 120,550"/><polygon points="100,550 140,435 155,495 170,425 185,515 200,440 230,550"/>
+            <polygon points="220,550 260,440 275,500 290,430 305,520 320,445 350,550"/><polygon points="340,550 380,435 395,495 410,425 425,515 440,440 470,550"/>
+            <polygon points="460,550 500,440 515,500 530,430 545,520 560,445 590,550"/><polygon points="580,550 620,435 635,495 650,425 665,515 680,440 710,550"/>
+            <polygon points="700,550 740,440 755,500 770,430 785,520 800,445 830,550"/><polygon points="820,550 860,435 875,495 890,425 905,515 920,440 950,550"/>
+            <polygon points="940,550 980,440 995,500 1010,430 1025,520 1040,445 1070,550"/><polygon points="1060,550 1100,435 1115,495 1130,425 1145,515 1160,440 1190,550"/>
+            <polygon points="1180,550 1220,440 1235,500 1250,430 1265,520 1280,445 1310,550"/><polygon points="1300,550 1340,435 1355,495 1370,425 1385,515 1400,440 1440,550"/>
+          </g>
+          <!-- 地面线条 -->
+          <line x1="0" y1="555" x2="1440" y2="555" stroke="rgba(13,40,24,0.06)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="container">
+        <h2 class="section-title">绿色长城：世界最大的生态工程</h2>
+        <p class="section-desc">如果说全民义务植树是一场"人民战争"，那么三北防护林就是这场战争中规模最大的"战略决战"。1978年，这项被联合国誉为"世界生态工程之最"的计划悄然启动——东起黑龙江、西至新疆，横跨13个省区，规划73年时间造林3,560万公顷。</p>
+
+        <div class="shelter-layout">
+          <div id="chart-shelterbelt" class="shelter-chart"></div>
+          <div class="shelter-facts">
+            <div class="fact-card">
+              <div class="fact-number">4,500<span class="fact-unit"> km</span></div>
+              <div class="fact-label">东西跨度</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-number">73<span class="fact-unit"> 年</span></div>
+              <div class="fact-label">总体规划时长</div>
+            </div>
+            <div class="fact-card">
+              <div class="fact-number">3,853<span class="fact-unit"> 万公顷</span></div>
+              <div class="fact-label">累计造林保存面积</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shelter-story">
+          <p>工程区森林覆盖率从<strong>5.05%</strong>提升至<strong>13.84%</strong>，3,300万公顷沙化土地得到治理。2025年已建成877万公顷，稳居世界第一——这道横亘中国北疆的绿色长城，不仅是防风固沙的生态屏障，更是人类改造自然的伟大见证。</p>
+        </div>
+      </div>
+
+      <!-- 绿色长城装饰: 松树群剪影（底部） -->
+      <div class="deco-el deco-greatwall-pines" aria-hidden="true">
+        <svg viewBox="0 0 800 120" fill="none" preserveAspectRatio="none">
+          <g stroke="rgba(13,40,24,0.1)" stroke-width="1.2" fill="none" stroke-linejoin="round">
+            <path d="M30 110 L34 70 L32 70 L37 48 L35 48 L40 30 L45 48 L43 48 L48 70 L46 70 L50 110Z"/>
+            <path d="M100 110 L104 80 L102 80 L106 58 L104 58 L108 40 L112 58 L110 58 L114 80 L112 80 L116 110Z"/>
+            <path d="M160 110 L163 75 L161 75 L165 55 L163 55 L167 38 L171 55 L169 55 L173 75 L171 75 L174 110Z"/>
+            <path d="M220 110 L224 72 L222 72 L226 50 L224 50 L228 32 L232 50 L230 50 L234 72 L232 72 L236 110Z"/>
+            <path d="M300 110 L304 65 L302 65 L306 42 L304 42 L308 22 L312 42 L310 42 L314 65 L312 65 L316 110Z"/>
+            <path d="M370 110 L373 78 L371 78 L375 55 L373 55 L377 35 L381 55 L379 55 L383 78 L381 78 L384 110Z"/>
+            <path d="M440 110 L444 68 L442 68 L446 45 L444 45 L448 25 L452 45 L450 45 L454 68 L452 68 L456 110Z"/>
+            <path d="M510 110 L513 75 L511 75 L515 52 L513 52 L517 32 L521 52 L519 52 L523 75 L521 75 L524 110Z"/>
+            <path d="M570 110 L574 70 L572 70 L576 48 L574 48 L578 28 L582 48 L580 48 L584 70 L582 70 L586 110Z"/>
+            <path d="M640 110 L643 76 L641 76 L645 54 L643 54 L647 36 L651 54 L649 54 L653 76 L651 76 L654 110Z"/>
+            <path d="M700 110 L704 72 L702 72 L706 50 L704 50 L708 30 L712 50 L710 50 L714 72 L712 72 L716 110Z"/>
+            <path d="M760 110 L763 78 L761 78 L765 56 L763 56 L767 38 L771 56 L769 56 L773 78 L771 78 L774 110Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 绿色长城装饰: 飞鸟（右上角） -->
+      <div class="deco-el deco-shelter-birds" aria-hidden="true">
+        <svg viewBox="0 0 200 80" fill="none">
+          <g stroke="rgba(13,40,24,0.08)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 25 Q28 16 32 25"/><path d="M60 15 Q66 8 70 15"/>
+            <path d="M100 20 Q106 14 110 20"/><path d="M140 12 Q148 6 152 12"/>
+            <path d="M170 22 Q176 16 180 22"/><path d="M50 40 Q56 34 60 40"/>
+            <path d="M90 35 Q96 30 100 35"/><path d="M130 38 Q136 32 140 38"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <!-- Stats Banner: 核心数据横条 -->
+    <div class="stats-banner" aria-hidden="true">
+      <div class="stats-banner-inner">
+        <div class="stats-banner-item">
+          <span class="stats-banner-num" data-counter="175">175</span>
+          <span class="stats-banner-unit">亿人次</span>
+          <span class="stats-banner-label">累计义务植树参与</span>
+        </div>
+        <div class="stats-banner-divider"></div>
+        <div class="stats-banner-item">
+          <span class="stats-banner-num" data-counter="781">781</span>
+          <span class="stats-banner-unit">亿株</span>
+          <span class="stats-banner-label">累计植树总株数</span>
+        </div>
+        <div class="stats-banner-divider"></div>
+        <div class="stats-banner-item">
+          <span class="stats-banner-num" data-counter="25.09">25.09</span>
+          <span class="stats-banner-unit">%</span>
+          <span class="stats-banner-label">2025年森林覆盖率</span>
+        </div>
+        <div class="stats-banner-divider"></div>
+        <div class="stats-banner-item">
+          <span class="stats-banner-num" data-counter="9240.87">9240.87</span>
+          <span class="stats-banner-unit">万公顷</span>
+          <span class="stats-banner-label">人工林面积 · 世界第一</span>
+        </div>
+      </div>
+    </div>
+    <!-- 树冠剪影过渡 -->
+    <div class="section-divider frost" aria-hidden="true"></div>
+    <!-- Section 5: Map -->
+    <section id="map" class="alt-bg">
+      <!-- 背景图：远山松林 -->
+      <div class="map-bg-image" aria-hidden="true">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="mapSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#050e08"/><stop offset="100%" stop-color="#0a1a10"/>
+            </linearGradient>
+            <radialGradient id="mapMoon" cx="0.85" cy="0.12" r="0.2">
+              <stop offset="0%" stop-color="rgba(200,210,200,0.06)"/>
+              <stop offset="100%" stop-color="rgba(200,210,200,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="800" fill="url(#mapSky)"/>
+          <rect width="1440" height="800" fill="url(#mapMoon)"/>
+          <!-- 远山 -->
+          <path d="M0 350 Q120 280 240 310 Q360 260 480 290 Q600 250 720 280 Q840 240 960 270 Q1080 230 1200 260 Q1320 220 1440 250 L1440 800 L0 800Z"
+                fill="rgba(20,35,28,0.4)"/>
+          <!-- 中景山 -->
+          <path d="M0 420 Q100 360 220 390 Q340 340 460 370 Q560 330 680 360 Q780 320 900 350 Q1000 310 1120 340 Q1240 300 1360 330 Q1400 315 1440 335 L1440 800 L0 800Z"
+                fill="rgba(12,22,16,0.55)"/>
+          <!-- 松林带 -->
+          <path d="M0 480 L15 450 L22 480 L38 440 L45 480 L58 430 L65 480 L80 425 L88 480 L102 415 L110 480 L125 420 L132 480 L148 410 L155 480 L170 418 L178 480 L192 408 L200 480 L215 422 L222 480 L238 412 L245 480 L260 420 L268 480 L282 415 L290 480 L305 425 L312 480 L328 410 L335 480 L350 420 L358 480 L372 415 L380 480 L395 425 L402 480 L418 412 L425 480 L440 418 L448 480 L462 408 L470 480 L485 415 L492 480 L508 420 L515 480 L530 412 L538 480 L552 418 L560 480 L575 425 L582 480 L598 410 L605 480 L620 415 L628 480 L642 420 L650 480 L665 412 L672 480 L688 418 L695 480 L710 408 L718 480 L732 415 L740 480 L755 422 L762 480 L778 410 L785 480 L800 420 L808 480 L822 415 L830 480 L845 425 L852 480 L868 412 L875 480 L890 418 L898 480 L912 408 L920 480 L935 415 L942 480 L958 420 L965 480 L980 412 L988 480 L1002 418 L1010 480 L1025 425 L1032 480 L1048 410 L1055 480 L1070 420 L1078 480 L1092 415 L1100 480 L1115 422 L1122 480 L1138 412 L1145 480 L1160 418 L1168 480 L1182 408 L1190 480 L1205 415 L1212 480 L1228 420 L1235 480 L1250 410 L1258 480 L1272 418 L1280 480 L1295 425 L1302 480 L1318 412 L1325 480 L1340 420 L1348 480 L1362 410 L1370 480 L1385 418 L1392 480 L1408 425 L1415 480 L1440 415 L1440 800 L0 800Z"
+                fill="rgba(8,16,10,0.7)"/>
+          <!-- 雾霭 -->
+          <rect x="0" y="350" width="1440" height="450" fill="url(#mapSky)" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="container">
+        <h2 class="section-title">绿色版图：从东南到西北，每一寸土地都在改变</h2>
+        <p class="section-desc">自然禀赋的差异造就了中国森林分布的鲜明格局——东南沿海郁郁葱葱，西北内陆黄沙漫漫。福建森林覆盖率高达65%以上，而一些省份不足10%。但过去45年，全民植树与生态工程的双轮驱动，正在努力弥合这道鸿沟。现在，让我们把目光从宏观叙事转向微观——在这样一幅跨越31个省份的绿色版图上，究竟发生了什么？</p>
+
+        <div class="map-layout">
+          <div id="chart-map" class="map-main"></div>
+          <div class="map-sidebar">
+            <div class="rank-block">
+              <h3 class="rank-title">森林覆盖率 Top 5</h3>
+              <ol class="rank-list" id="rank-top"></ol>
+            </div>
+            <div class="rank-block">
+              <h3 class="rank-title bottom">覆盖率较低地区</h3>
+              <ol class="rank-list" id="rank-bottom"></ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Map装饰: 熊（左下角） -->
+      <!-- Map装饰: 熊（左下角·侧身行走姿态） -->
+      <div class="deco-el deco-bear" aria-hidden="true">
+        <svg viewBox="0 0 360 220" fill="none">
+          <g stroke="rgba(255,255,255,0.14)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M70 150 Q65 180 55 200 Q50 205 58 205"/>
+            <path d="M95 155 Q88 185 82 205 Q80 208 86 206"/>
+            <path d="M240 150 Q248 180 255 202 Q257 208 250 206"/>
+            <path d="M270 148 Q282 178 290 198 Q292 202 285 202"/>
+            <ellipse cx="185" cy="125" rx="100" ry="55"/>
+            <path d="M140 75 Q185 55 230 75" stroke-width="1.8"/>
+            <ellipse cx="280" cy="85" rx="30" ry="26"/>
+            <ellipse cx="308" cy="90" rx="16" ry="12"/>
+            <circle cx="320" cy="88" r="4" fill="rgba(255,255,255,0.12)"/>
+            <circle cx="292" cy="80" r="3.5" fill="rgba(255,255,255,0.1)"/>
+            <circle cx="272" cy="62" r="10"/>
+            <circle cx="275" cy="62" r="5" fill="rgba(255,255,255,0.06)"/>
+            <path d="M85 115 Q60 105 55 95"/>
+            <path d="M130 85 Q150 78 170 80" stroke-width="1"/>
+            <path d="M155 78 Q175 72 195 74" stroke-width="1"/>
+            <path d="M180 75 Q200 69 220 72" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Map装饰: 松林+月亮（右上角） -->
+      <div class="deco-el deco-pines-dark" aria-hidden="true">
+        <svg viewBox="0 0 300 160" fill="none">
+          <g stroke="rgba(255,255,255,0.11)" stroke-width="1.2" fill="none" stroke-linejoin="round">
+            <path d="M40 150 L44 110 L42 110 L47 85 L45 85 L50 65 L55 85 L53 85 L58 110 L56 110 L60 150Z"/>
+            <path d="M90 150 L93 120 L91 120 L95 100 L93 100 L97 82 L101 100 L99 100 L103 120 L101 120 L104 150Z"/>
+            <path d="M130 150 L135 105 L133 105 L138 75 L136 75 L142 50 L148 75 L146 75 L151 105 L149 105 L154 150Z"/>
+            <path d="M180 150 L184 115 L182 115 L186 90 L184 90 L188 70 L192 90 L190 90 L194 115 L192 115 L196 150Z"/>
+            <path d="M230 150 L233 118 L231 118 L235 95 L233 95 L237 78 L241 95 L239 95 L243 118 L241 118 L244 150Z"/>
+            <path d="M270 150 L273 125 L271 125 L275 105 L273 105 L277 88 L281 105 L279 105 L283 125 L281 125 L284 150Z"/>
+          </g>
+          <circle cx="50" cy="40" r="18" stroke="rgba(255,255,255,0.09)" stroke-width="1.2" fill="none"/>
+          <circle cx="46" cy="37" r="16" stroke="rgba(255,255,255,0.07)" stroke-width="1" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- 省份详情浮层 -->
+      <div id="province-popup" class="province-popup" aria-hidden="true">
+        <div class="province-popup-inner">
+          <button class="province-popup-close" aria-label="关闭">&times;</button>
+          <div class="province-popup-content"></div>
+        </div>
+      </div>
+    </section>
+    <!-- 树冠剪影过渡：暗→亮 -->
+    <div class="section-divider dark" aria-hidden="true"></div>
+    <!-- Section 6: 生态奇迹案例 -->
+    <section id="ecocases">
+      <div class="container">
+        <h2 class="section-title">大地回春：写在中国大地上的故事</h2>
+        <p class="section-desc">看完宏观的省份数据，你可能会问：那些数字背后，真正发生了什么？从荒漠到森林，这些数据对应着怎样的现实？答案是肯定的——它们对应着惊心动魄的巨变。在中国北方的版图上，有三个地方用数十年的时间，把"不可能"变成了"世界奇迹"——这些写在中国大地上的故事，每一页都是活着的纪念碑。</p>
+
+        <div class="ecocases-grid" id="ecocases-grid">
+          <!-- JS 动态生成 -->
+        </div>
+      </div>
+
+      <!-- 生态案例装饰: 松果（左侧） -->
+      <div class="deco-el deco-pinecone-eco" aria-hidden="true">
+        <svg viewBox="0 0 80 100" fill="none">
+          <g stroke="rgba(13,40,24,0.08)" stroke-width="1" stroke-linecap="round" fill="none">
+            <ellipse cx="40" cy="55" rx="20" ry="35"/>
+            <path d="M22 30 Q40 24 58 30"/><path d="M20 42 Q40 36 60 42"/>
+            <path d="M22 54 Q40 48 58 54"/><path d="M24 66 Q40 60 56 66"/>
+            <path d="M28 78 Q40 72 52 78"/>
+            <line x1="40" y1="20" x2="40" y2="10"/>
+            <path d="M40 10 Q34 4 28 6"/><path d="M40 10 Q46 4 52 6"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <!-- Section 7: Compare -->
+    <section id="compare">
+      <div class="container">
+
+        <!-- Compare装饰: 飞鹰 -->
+        <div class="deco-el deco-eagle" aria-hidden="true">
+          <svg viewBox="0 0 160 80" fill="none">
+            <g stroke="rgba(13,40,24,0.14)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 45 Q40 20 80 40 Q120 20 150 45"/>
+              <ellipse cx="80" cy="42" rx="12" ry="8"/>
+              <circle cx="80" cy="35" r="6"/>
+              <path d="M80 50 L72 65"/><path d="M80 50 L80 68"/><path d="M80 50 L88 65"/>
+            </g>
+          </svg>
+        </div>
+
+        <h2 class="section-title">世界坐标：中国在全球森林版图中的位置</h2>
+        <p class="section-desc">塞罕坝、毛乌素、右玉——它们代表了中国生态修复的顶级水平。但当我们将目光从微观案例拉回全球坐标系时，一个新的问题浮现了：放眼全球，中国到底处于一个什么位置？2019年，美国宇航局（NASA）发布了一项轰动全球的研究成果：过去20年间，全球新增绿化面积中，中国贡献了约四分之一，占比居全球首位。然而，一个事实同样值得正视：中国的森林覆盖率25.09%，仍低于全球约32%的平均水平。这意味着，中国目前取得的成就固然瞩目，但我们的绿色长征远未抵达终点。</p>
+
+        <div class="compare-layout">
+          <div id="chart-compare" class="compare-chart"></div>
+          <div class="compare-highlights">
+            <div class="highlight-card highlight-green">
+              <div class="highlight-number">第 5 位</div>
+              <div class="highlight-label">森林面积全球排名</div>
+              <div class="highlight-sub">226 万平方公里</div>
+            </div>
+            <div class="highlight-card highlight-orange">
+              <div class="highlight-number">世界第一</div>
+              <div class="highlight-label">人工林面积</div>
+              <div class="highlight-sub">9,240.87 万公顷</div>
+            </div>
+            <div class="highlight-card highlight-blue">
+              <div class="highlight-number">1/4</div>
+              <div class="highlight-label">贡献全球新增绿化面积</div>
+              <div class="highlight-sub">21世纪以来全球最多</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 树冠剪影过渡 -->
+    <div class="section-divider" aria-hidden="true"></div>
+    <!-- Section 8: 森林碳汇 -->
+    <section id="carbon" class="alt-bg">
+      <div class="container">
+        <h2 class="section-title">绿色碳库：森林助力"双碳"目标</h2>
+        <p class="section-desc">在全球坐标系中找到自己的位置之后，我们还要追问一个更深层的命题：这片日益茂密的森林，到底意味着什么？不仅仅是为了好看，也不仅仅是为了防风固沙。2020年9月，中国向联合国大会正式提出了"双碳"目标——力争2030年前实现碳达峰、2060年前实现碳中和。这一承诺改变了世界，也重新定义了森林的角色。森林是陆地生态系统中最大的碳库。一公顷森林每年平均吸收10吨二氧化碳、释放7吨氧气。中国森林植被碳储量已达98.6亿吨，并以每年约1.2亿吨的规模持续增长。这意味着，每一片新增的绿叶，都在为中国兑现"碳中和"的承诺贡献力量。</p>
+
+        <div class="carbon-layout">
+          <div class="carbon-highlights">
+            <div class="carbon-highlight">
+              <div class="carbon-big-num" data-counter="98.6" data-suffix=" 亿吨碳">98.6</div>
+              <div class="carbon-label">森林植被碳储量</div>
+              <div class="carbon-sub">1990年以来增长 51%</div>
+            </div>
+            <div class="carbon-highlight">
+              <div class="carbon-big-num" data-counter="1.2" data-suffix=" 亿吨CO₂/年">1.2</div>
+              <div class="carbon-label">年固碳量</div>
+              <div class="carbon-sub">相当于 4.4 亿吨标准煤减排</div>
+            </div>
+            <div class="carbon-highlight">
+              <div class="carbon-big-num" data-counter="12" data-suffix="%">12</div>
+              <div class="carbon-label">碳中和贡献率</div>
+              <div class="carbon-sub">森林碳汇贡献全国碳中和目标约12%</div>
+            </div>
+          </div>
+
+          <div id="chart-carbon" class="carbon-chart"></div>
+        </div>
+
+        <div class="carbon-note">
+          <p>全球视角下，全世界森林每年吸收的CO₂约占全球化石燃料排放总量的30%。从1990年到2025年，中国森林植被碳储量持续攀升——中国森林面积的持续增长，正在全球碳循环中发挥着越来越重要的作用，为实现"双碳"目标提供关键支撑。</p>
+        </div>
+      </div>
+
+      <!-- 碳汇装饰: 鹿（右下角·林间隐现） -->
+      <div class="deco-el deco-deer-carbon" aria-hidden="true">
+        <svg viewBox="0 0 240 200" fill="none">
+          <g stroke="rgba(13,40,24,0.1)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M100 48 L82 26 L68 14"/><path d="M82 26 L78 12"/><path d="M100 48 L98 22 L104 10"/>
+            <path d="M112 46 L128 24 L140 12"/><path d="M128 24 L135 10"/><path d="M112 46 L118 28 L110 14"/>
+            <path d="M112 50 Q106 62 92 75 Q100 78 112 75 Q122 78 130 75 Q118 62 112 50Z"/>
+            <path d="M112 50 Q108 34 100 48"/>
+            <ellipse cx="108" cy="58" rx="10" ry="16"/>
+            <line x1="94" y1="80" x2="88" y2="112"/><line x1="88" y1="112" x2="84" y2="114"/>
+            <line x1="104" y1="80" x2="100" y2="112"/><line x1="100" y1="112" x2="96" y2="114"/>
+            <line x1="118" y1="80" x2="120" y2="112"/><line x1="120" y1="112" x2="124" y2="114"/>
+            <line x1="126" y1="78" x2="130" y2="110"/><line x1="130" y1="110" x2="134" y2="112"/>
+            <!-- 小鹿 -->
+            <path d="M178 80 Q172 70 168 80"/><ellipse cx="174" cy="84" rx="7" ry="12"/>
+            <line x1="165" y1="98" x2="160" y2="118"/><line x1="174" y1="98" x2="172" y2="118"/>
+            <line x1="182" y1="96" x2="184" y2="116"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <!-- Section 9: Future -->
+    <section id="future" class="alt-bg">
+      <div class="container">
+        <h2 class="section-title">指尖上的绿色：数字化时代的全民参与</h2>
+        <p class="section-desc">森林助力双碳目标，那是宏观层面的国家战略。而在微观层面，一场更深刻的变化正在发生——义务植树的方式，正在被数字化彻底改写。1981年决议颁布时，义务植树只有一种方式：拿起铁锹、上山刨坑。对于都市白领、在校学生、行动不便的老人来说，这道门槛并不低。直到2016年，一款名叫"蚂蚁森林"的产品上线，把"植树"这件事搬进了手机——用户通过线上缴费、低碳行为积累绿色能量，千里之外的荒漠上便有一颗真树被种下。9年来，平台已拥有7.5亿用户，在13个省份种下6.19亿棵树，累计协议捐资45亿元。"指尖上的绿色"，不再是一句口号。</p>
+
+        <div class="future-layout">
+          <div class="ant-forest-card">
+            <svg class="tree-icon" width="48" height="48" viewBox="0 0 24 24">
+              <path d="M12 2 L16 10 L12 10 L18 18 L12 18 L20 22 L4 22 L12 18 L6 18 L12 10 L8 10 Z" fill="#3a7d5a"/>
+            </svg>
+            <h3>蚂蚁森林</h3>
+            <p class="ant-desc">2016年上线，9年累计，全球最大个人碳账户平台</p>
+            <div class="ant-stats">
+              <div class="ant-stat">
+                <span class="ant-stat-num">7.5亿</span>
+                <span class="ant-stat-label">累计用户</span>
+              </div>
+              <div class="ant-stat">
+                <span class="ant-stat-num">6.19亿棵</span>
+                <span class="ant-stat-label">累计种植树木</span>
+              </div>
+              <div class="ant-stat">
+                <span class="ant-stat-num">655万亩</span>
+                <span class="ant-stat-label">种植总面积（4,366km²）</span>
+              </div>
+            </div>
+            <div class="ant-gallery">
+              <div class="ant-gallery-item">
+                <img src="assets/images/ant-forest-1.jpg" alt="蚂蚁森林种植现场" loading="lazy">
+                <div class="ant-gallery-overlay"></div>
+              </div>
+              <div class="ant-gallery-item">
+                <img src="assets/images/ant-forest-2.jpg" alt="蚂蚁森林绿化成果" loading="lazy">
+                <div class="ant-gallery-overlay"></div>
+              </div>
+              <div class="ant-gallery-item">
+                <img src="assets/images/ant-forest-3.jpg" alt="蚂蚁森林生态恢复" loading="lazy">
+                <div class="ant-gallery-overlay"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="future-mini-cards">
+            <div class="future-mini">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" fill="#3a7d5a"/>
+              </svg>
+              <h4>互联网+义务植树基地</h4>
+              <p>全国已建成3,071个基地（2025年）</p>
+            </div>
+            <div class="future-mini">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" fill="#3a7d5a"/>
+              </svg>
+              <h4>全年尽责活动</h4>
+              <p>6.2万场活动，年接待3,300万人次</p>
+            </div>
+            <div class="future-mini">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24">
+                <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75" fill="none" stroke="#3a7d5a" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <h4>8大类50+种尽责形式</h4>
+              <p>从造林绿化到抚育管护，人人可参与</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Section 7: Ending -->
+    <section id="ending">
+      <!-- 背景图：密林仰视 -->
+      <div class="ending-bg-image" aria-hidden="true">
+        <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <radialGradient id="canopyLight" cx="0.5" cy="0.15" r="0.5">
+              <stop offset="0%" stop-color="rgba(180,210,190,0.04)"/>
+              <stop offset="60%" stop-color="rgba(180,210,190,0.01)"/>
+              <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+            <linearGradient id="trunkGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(8,18,12,0.8)"/>
+              <stop offset="100%" stop-color="rgba(8,18,12,0.4)"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="900" fill="#020604"/>
+          <!-- 林冠光 -->
+          <rect width="1200" height="900" fill="url(#canopyLight)"/>
+          <!-- 树干 — 从底部向上伸展 -->
+          <g fill="url(#trunkGrad)">
+            <rect x="80" y="200" width="28" height="700" rx="14"/><rect x="80" y="100" width="22" height="150" rx="11"/>
+            <rect x="200" y="350" width="22" height="550" rx="11"/><rect x="200" y="280" width="16" height="120" rx="8"/>
+            <rect x="340" y="180" width="32" height="720" rx="16"/><rect x="340" y="80" width="26" height="160" rx="13"/>
+            <rect x="500" y="400" width="20" height="500" rx="10"/><rect x="500" y="330" width="15" height="110" rx="7"/>
+            <rect x="620" y="250" width="30" height="650" rx="15"/><rect x="620" y="150" width="24" height="180" rx="12"/>
+            <rect x="760" y="300" width="24" height="600" rx="12"/><rect x="760" y="220" width="18" height="130" rx="9"/>
+            <rect x="900" y="160" width="34" height="740" rx="17"/><rect x="900" y="60" width="28" height="170" rx="14"/>
+            <rect x="1060" y="350" width="26" height="550" rx="13"/><rect x="1060" y="270" width="20" height="130" rx="10"/>
+          </g>
+          <!-- 树冠剪影 — 上方边缘 -->
+          <path d="M0 0 L0 60 Q15 20 30 55 Q45 10 60 50 Q75 5 90 45 Q105 15 120 50 Q135 8 150 48 Q165 20 180 55 Q195 12 210 50 Q225 18 240 52 Q255 10 270 48 Q285 22 300 55 Q315 15 330 50 Q345 25 360 52 Q375 12 390 48 Q405 20 420 55 Q435 15 450 50 Q465 25 480 52 Q495 10 510 48 Q525 20 540 55 Q555 15 570 50 Q585 25 600 52 Q615 12 630 48 Q645 22 660 55 Q675 15 690 50 Q705 25 720 52 Q735 10 750 48 Q765 20 780 55 Q795 15 810 50 Q825 25 840 52 Q855 12 870 48 Q885 20 900 55 Q915 15 930 50 Q945 25 960 52 Q975 10 990 48 Q1005 22 1020 55 Q1035 15 1050 50 Q1065 25 1080 52 Q1095 12 1110 48 Q1125 20 1140 55 Q1155 15 1170 50 Q1185 25 1200 0Z"
+                fill="rgba(6,14,8,0.95)"/>
+          <!-- 光斑 — 稀疏透过林冠 -->
+          <circle cx="180" cy="80" r="2" fill="rgba(200,220,200,0.12)"/>
+          <circle cx="420" cy="50" r="1.5" fill="rgba(200,220,200,0.09)"/>
+          <circle cx="650" cy="70" r="2.5" fill="rgba(200,220,200,0.10)"/>
+          <circle cx="880" cy="45" r="1.8" fill="rgba(200,220,200,0.08)"/>
+          <circle cx="1020" cy="60" r="2" fill="rgba(200,220,200,0.11)"/>
+          <circle cx="300" cy="95" r="1.2" fill="rgba(200,220,200,0.06)"/>
+          <circle cx="740" cy="55" r="1.8" fill="rgba(200,220,200,0.09)"/>
+        </svg>
+      </div>
+      <div class="ending-content">
+        <blockquote class="ending-quote">"绿水青山就是金山银山"</blockquote>
+        <div class="ending-divider"></div>
+        <p class="ending-text">
+          从1949年的百废待兴，到1981年的一纸决议，再到如今7.5亿人指尖上的绿色能量——<br>
+          45年，三代人，175亿人次，781亿株树木。<br>
+          这些数字背后，是塞罕坝三代造林人的青春，<br>
+          是右玉二十任县委书记的接力，<br>
+          是毛乌素七十年将沙漠逼退的倔强。<br>
+          这场始于温饱、走向生态的绿色长征，<br>
+          早已超越了"种树"本身的含义——<br>
+          它关乎一个民族对自然的敬畏态度，<br>
+          关乎一个国家向未来递交的郑重承诺。<br>
+          "绿水青山就是金山银山"，这句话在45年的数据变迁中，正一步步变为现实注脚。
+        </p>
+        <div class="ending-keywords">
+          <span>全民参与</span>
+          <span class="kw-dot"></span>
+          <span>生态文明</span>
+          <span class="kw-dot"></span>
+          <span>绿色发展</span>
+        </div>
+      </div>
+
+      <!-- Ending装饰: 篝火（底部） -->
+      <div class="deco-el deco-campfire" aria-hidden="true">
+        <svg viewBox="0 0 160 180" fill="none">
+          <!-- 外焰 -->
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M80 8 Q58 45 55 68 Q52 82 50 92" stroke="rgba(196,135,74,0.18)" stroke-width="2.2"/>
+            <path d="M80 8 Q102 45 105 68 Q108 82 110 92" stroke="rgba(196,135,74,0.18)" stroke-width="2.2"/>
+            <path d="M80 8 Q80 40 80 60 Q72 75 68 88" stroke="rgba(196,135,74,0.14)" stroke-width="2"/>
+            <path d="M80 8 Q80 40 80 60 Q88 75 92 88" stroke="rgba(196,135,74,0.14)" stroke-width="2"/>
+            <!-- 中焰 -->
+            <path d="M80 22 Q65 50 63 68 Q60 80 58 88" stroke="rgba(224,123,75,0.22)" stroke-width="2"/>
+            <path d="M80 22 Q95 50 97 68 Q100 80 102 88" stroke="rgba(224,123,75,0.22)" stroke-width="2"/>
+            <!-- 内焰 -->
+            <path d="M80 35 Q73 55 72 66 Q70 75 70 82" stroke="rgba(244,177,131,0.24)" stroke-width="2"/>
+            <path d="M80 35 Q87 55 88 66 Q90 75 90 82" stroke="rgba(244,177,131,0.24)" stroke-width="2"/>
+            <!-- 核心火苗 -->
+            <path d="M80 48 Q77 58 76 64 Q74 70 75 76" stroke="rgba(255,220,180,0.22)" stroke-width="1.8"/>
+            <path d="M80 48 Q83 58 84 64 Q86 70 85 76" stroke="rgba(255,220,180,0.22)" stroke-width="1.8"/>
+            <!-- 十字交叉木柴 -->
+            <line x1="28" y1="88" x2="80" y2="72" stroke="rgba(255,255,255,0.15)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="132" y1="88" x2="80" y2="72" stroke="rgba(255,255,255,0.15)" stroke-width="3" stroke-linecap="round"/>
+            <line x1="36" y1="82" x2="124" y2="82" stroke="rgba(255,255,255,0.10)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 木柴截面纹理 -->
+            <line x1="38" y1="84" x2="42" y2="86" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="118" y1="84" x2="122" y2="86" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <!-- 石子圈 -->
+            <ellipse cx="80" cy="90" rx="52" ry="10" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" fill="none"/>
+            <!-- 石子 -->
+            <ellipse cx="30" cy="88" rx="7" ry="4" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+            <ellipse cx="48" cy="95" rx="6" ry="3.5" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            <ellipse cx="68" cy="98" rx="5" ry="3" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+            <ellipse cx="92" cy="98" rx="5" ry="3" stroke="rgba(255,255,255,0.08)" stroke-width="0.8"/>
+            <ellipse cx="112" cy="95" rx="6" ry="3.5" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            <ellipse cx="130" cy="88" rx="7" ry="4" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+            <!-- 火星飘散 -->
+            <circle cx="52" cy="55" r="1.5" fill="rgba(244,177,131,0.15)" stroke="none"/>
+            <circle cx="105" cy="42" r="1" fill="rgba(244,177,131,0.12)" stroke="none"/>
+            <circle cx="42" cy="35" r="1.2" fill="rgba(244,177,131,0.10)" stroke="none"/>
+            <circle cx="112" cy="58" r="1.5" fill="rgba(244,177,131,0.13)" stroke="none"/>
+            <circle cx="62" cy="28" r="1" fill="rgba(244,177,131,0.08)" stroke="none"/>
+            <circle cx="98" cy="20" r="0.8" fill="rgba(244,177,131,0.08)" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ending底部树冠剪影 -->
+  <div class="section-divider bottom dark" aria-hidden="true"></div>
+
+  <footer id="data-sources">
+    <div class="sources-inner">
+      数据来源：国家林业和草原局 · 全国绿化委员会办公室 · 联合国粮食及农业组织(FAO) · 世界银行 · 蚂蚁集团ESG报告 · 国家统计局 · 住房和城乡建设部
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/china-geo.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/particles.js"></script>
+</body>
+</html>
