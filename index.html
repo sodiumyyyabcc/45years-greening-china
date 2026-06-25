@@ -168,7 +168,89 @@
         <h2 class="section-title">群山之痛：1949年的绿色家底</h2>
         <p class="section-desc">1949年，新中国面对的不只是百废待兴的工业与农业——还有大片荒芜的土地。彼时全国森林覆盖率仅8.6%，黄土高原沟壑纵横、水土流失严重，北方沙区"沙进人退"、沙逼民迁，华北平原风沙蔽日。据不完全统计，当时的森林面积约0.8亿公顷，人均森林面积不足世界平均水平的五分之一。这片土地太需要一场绿色革命了。</p>
 
+        <!-- 历史荒山对比图 -->
+        <div class="section-image-row">
+          <div class="section-image-card">
+            <div class="section-image-wrap">
+              <img src="assets/images/desert-landscape.jpg" alt="1949年荒山旧貌——大面积水土流失的黄土高原" loading="lazy">
+              <div class="section-image-overlay"></div>
+            </div>
+            <p class="section-image-caption">1949年，大面积水土流失的黄土高原，森林覆盖率仅 8.6%</p>
+          </div>
+        </div>
+
         <div id="chart-timeline" class="chart-main"></div>
+
+        <!-- 1949 → 2025 荒山变绿洲 对比插图 -->
+        <div class="before-after-illustration" aria-label="1949年荒山与2025年绿洲对比" role="img">
+          <svg viewBox="0 0 800 320" fill="none" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <linearGradient id="baGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c4a265"/>
+                <stop offset="45%" stop-color="#b8955a"/>
+                <stop offset="55%" stop-color="#4a7c59"/>
+                <stop offset="100%" stop-color="#0d2818"/>
+              </linearGradient>
+            </defs>
+            <!-- 背景 -->
+            <rect width="800" height="320" fill="#f5f6f3" rx="8"/>
+            <!-- 左侧：荒山 (1949) -->
+            <text x="130" y="30" text-anchor="middle" font-size="13" fill="#8f7c5a" font-weight="500" letter-spacing="0.08em">1949 年</text>
+            <path d="M20 260 L60 160 L90 200 L120 120 L150 180 L180 100 L210 170 L240 130 L260 260Z"
+                  fill="rgba(180,155,115,0.35)" stroke="rgba(140,115,85,0.4)" stroke-width="1"/>
+            <!-- 荒山裂纹/侵蚀线 -->
+            <g stroke="rgba(150,120,80,0.2)" stroke-width="0.8" fill="none">
+              <path d="M60 180 L70 200 L65 215"/><path d="M120 150 L130 165 L125 175"/>
+              <path d="M150 200 L158 195 L165 210"/><path d="M90 210 L95 225"/>
+              <path d="M180 140 L188 155"/><path d="M200 180 L208 195"/>
+            </g>
+            <!-- 荒山底部干裂土地 -->
+            <path d="M20 260 L260 260 L260 280 Q140 275 20 280Z" fill="rgba(180,160,130,0.3)"/>
+            <line x1="20" y1="268" x2="260" y2="268" stroke="rgba(150,120,80,0.15)" stroke-width="0.8"/>
+            <line x1="40" y1="274" x2="240" y2="274" stroke="rgba(150,120,80,0.1)" stroke-width="0.5"/>
+            <!-- 荒山上光秃的枝丫 -->
+            <g stroke="rgba(120,90,60,0.25)" stroke-width="1.2" fill="none">
+              <path d="M80 165 L78 140 M80 160 L85 135 M80 155 L72 130"/>
+              <path d="M160 145 L158 120 M160 140 L165 115"/>
+              <path d="M220 150 L218 130 M220 145 L225 125"/>
+            </g>
+
+            <!-- 中央过渡箭头 -->
+            <g transform="translate(350,160)">
+              <line x1="20" y1="0" x2="80" y2="0" stroke="url(#baGrad)" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="80,-6 95,0 80,6" fill="#4a7c59"/>
+            </g>
+            <text x="400" y="120" text-anchor="middle" font-size="11" fill="#6b756f" letter-spacing="0.06em">三代人 · 七十六年</text>
+
+            <!-- 右侧：绿洲 (2025) -->
+            <text x="670" y="30" text-anchor="middle" font-size="13" fill="#2d5e3f" font-weight="500" letter-spacing="0.08em">2025 年</text>
+            <!-- 远山 -->
+            <path d="M480 260 L500 180 L530 200 L560 140 L590 175 L620 130 L650 170 L680 145 L720 180 L750 160 L780 190 L800 170 L800 260Z"
+                  fill="rgba(45,94,63,0.25)"/>
+            <!-- 中景森林 -->
+            <path d="M470 260 L490 200 L510 220 L530 170 L550 205 L570 160 L590 195 L610 150 L630 190 L650 165 L670 200 L690 175 L710 210 L730 180 L750 200 L770 185 L800 195 L800 260Z"
+                  fill="rgba(23,62,44,0.35)"/>
+            <!-- 前景大树 -->
+            <g fill="rgba(13,40,24,0.45)">
+              <polygon points="500,260 510,200 515,230 525,180 530,235 540,190 545,260"/>
+              <polygon points="570,260 580,190 585,225 595,170 600,230 610,185 615,260"/>
+              <polygon points="650,260 658,195 663,228 672,175 677,232 686,188 690,260"/>
+              <polygon points="720,260 730,200 735,230 745,185 750,235 758,192 762,260"/>
+            </g>
+            <!-- 树干 -->
+            <g stroke="rgba(13,40,24,0.4)" stroke-width="2">
+              <line x1="522" y1="200" x2="522" y2="260"/><line x1="595" y1="190" x2="595" y2="260"/>
+              <line x1="672" y1="195" x2="672" y2="260"/><line x1="745" y1="200" x2="745" y2="260"/>
+            </g>
+            <!-- 飞鸟 -->
+            <g stroke="rgba(45,94,63,0.2)" stroke-width="1" fill="none">
+              <path d="M600 120 Q606 114 612 120"/><path d="M640 105 Q644 100 648 105"/>
+              <path d="M680 115 Q684 110 688 115"/><path d="M720 100 Q726 94 732 100"/>
+            </g>
+            <!-- 底部沃土 -->
+            <path d="M470 260 L800 260 L800 285 Q650 278 470 285Z" fill="rgba(45,94,63,0.15)"/>
+          </svg>
+        </div>
 
         <div class="milestone-cards" id="milestone-cards">
         </div>
@@ -192,6 +274,17 @@
       <div class="container">
         <h2 class="section-title">数据见证：增长的绿色版图</h2>
         <p class="section-desc">那孱弱的"绿色家底"——8.6%的森林覆盖率——意味着什么？意味着黄土高原每年将16亿吨泥沙送入黄河，意味着北方沙漠每年以2,000平方公里的速度吞噬家园。但中国人从来不信命。从1981年到2000年，全国森林覆盖率从12%攀升至18.2%，提高了6个百分点——但这远远不够，中国的荒漠化土地高达267万平方公里。一场更大规模、更系统化的国家行动正在酝酿。</p>
+
+        <!-- 造林行动实景 -->
+        <div class="section-image-row">
+          <div class="section-image-card">
+            <div class="section-image-wrap">
+              <img src="assets/images/reforestation-1.jpg" alt="全民义务植树——群众参与造林行动" loading="lazy">
+              <div class="section-image-overlay"></div>
+            </div>
+            <p class="section-image-caption">1981年至今，累计 175 亿人次参与义务植树，种下 781 亿株树木</p>
+          </div>
+        </div>
 
         <div id="chart-coverage-main" class="chart-large"></div>
 
@@ -330,6 +423,17 @@
 
         <div class="shelter-story">
           <p>工程区森林覆盖率从<strong>5.05%</strong>提升至<strong>13.84%</strong>，3,300万公顷沙化土地得到治理。2025年已建成877万公顷，稳居世界第一——这道横亘中国北疆的绿色长城，不仅是防风固沙的生态屏障，更是人类改造自然的伟大见证。</p>
+        </div>
+
+        <!-- 三北防护林实景 -->
+        <div class="section-image-row">
+          <div class="section-image-card">
+            <div class="section-image-wrap">
+              <img src="assets/images/pexels-aerial-forest.jpg" alt="三北防护林航拍——横亘中国北疆的绿色长城" loading="lazy">
+              <div class="section-image-overlay"></div>
+            </div>
+            <p class="section-image-caption">三北防护林工程区——东起黑龙江，西至新疆，横跨 13 个省区，4,500 公里</p>
+          </div>
         </div>
       </div>
 
@@ -589,6 +693,17 @@
           </div>
 
           <div id="chart-carbon" class="carbon-chart"></div>
+        </div>
+
+        <!-- 森林碳汇实景 -->
+        <div class="section-image-row">
+          <div class="section-image-card">
+            <div class="section-image-wrap">
+              <img src="assets/images/forest-sunlight.jpg" alt="阳光穿透密林——森林是陆地最大的碳库" loading="lazy">
+              <div class="section-image-overlay"></div>
+            </div>
+            <p class="section-image-caption">森林是陆地生态系统中最大的碳库——中国森林植被碳储量已达 98.6 亿吨</p>
+          </div>
         </div>
 
         <div class="carbon-note">

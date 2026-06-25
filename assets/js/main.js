@@ -70,7 +70,17 @@ function renderEcoCases() {
         '</div>';
     }
 
+    // 生态案例封面图
+    var coverImage = '';
+    if (c.image) {
+      coverImage = '<div class="ecocase-image">' +
+        '<img src="' + c.image + '" alt="' + (c.imageAlt || c.name) + '" loading="lazy">' +
+        '<div class="ecocase-image-overlay"></div>' +
+      '</div>';
+    }
+
     return '<div class="ecocase-card">' +
+      coverImage +
       '<h3 class="ecocase-name">' + c.name + '</h3>' +
       '<div class="ecocase-location">' + c.location + ' · ' + c.duration + '</div>' +
       '<p class="ecocase-story">' + c.story + '</p>' +
