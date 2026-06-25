@@ -1,0 +1,217 @@
+<!-- 页面森林装饰元素 -->
+<div class="forest-decorations" aria-hidden="true">
+
+  <!-- Hero: 鹿群（右上角） -->
+  <svg class="deco deco-deer-hero" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 雄鹿 -->
+    <g class="deco-line" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 鹿角 -->
+      <path d="M85 52 L70 32 L58 18"/>
+      <path d="M70 32 L65 16"/>
+      <path d="M85 52 L82 28 L88 14"/>
+      <path d="M95 50 L108 28 L120 16"/>
+      <path d="M108 28 L115 14"/>
+      <path d="M95 50 L100 32 L95 18"/>
+      <!-- 身体 -->
+      <path d="M95 55 Q90 65 78 78 Q85 80 95 78 Q105 80 112 78 Q100 65 95 55Z"/>
+      <path d="M95 55 Q90 40 85 52"/>
+      <!-- 颈 -->
+      <ellipse cx="92" cy="62" rx="8" ry="14"/>
+      <!-- 腿 -->
+      <line x1="80" y1="82" x2="76" y2="110"/>
+      <line x1="76" y1="110" x2="72" y2="112"/>
+      <line x1="88" y1="82" x2="86" y2="110"/>
+      <line x1="86" y1="110" x2="82" y2="112"/>
+      <line x1="100" y1="82" x2="102" y2="110"/>
+      <line x1="102" y1="110" x2="106" y2="112"/>
+      <line x1="108" y1="80" x2="112" y2="108"/>
+      <line x1="112" y1="108" x2="116" y2="110"/>
+    </g>
+    <!-- 小鹿 -->
+    <g class="deco-line" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M138 78 Q132 68 128 78"/>
+      <ellipse cx="134" cy="82" rx="6" ry="10"/>
+      <line x1="126" y1="94" x2="122" y2="112"/>
+      <line x1="134" y1="94" x2="133" y2="112"/>
+      <line x1="140" y1="92" x2="142" y2="110"/>
+    </g>
+  </svg>
+
+  <!-- Hero: 飞鸟（左上角远处） -->
+  <svg class="deco deco-birds-hero" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 20 Q16 12 22 20"/>
+      <path d="M40 10 Q46 4 52 10"/>
+      <path d="M70 18 Q74 12 78 18"/>
+      <path d="M28 35 Q32 28 36 35"/>
+      <path d="M55 30 Q60 24 65 30"/>
+    </g>
+  </svg>
+
+  <!-- Timeline: 松树剪影（底部） -->
+  <svg class="deco deco-pines-timeline" viewBox="0 0 600 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(13,40,24,0.06)" stroke-width="1" fill="none" stroke-linejoin="round">
+      <path d="M20 90 L25 50 L22 50 L28 25 L25 25 L30 10 L35 25 L32 25 L38 50 L35 50 L40 90Z"/>
+      <path d="M80 90 L84 60 L82 60 L86 40 L84 40 L88 28 L92 40 L90 40 L94 60 L92 60 L96 90Z"/>
+      <path d="M140 90 L143 55 L141 55 L145 35 L143 35 L147 22 L151 35 L149 35 L153 55 L151 55 L154 90Z"/>
+      <path d="M200 90 L204 58 L202 58 L206 38 L204 38 L208 24 L212 38 L210 38 L214 58 L212 58 L216 90Z"/>
+      <path d="M350 90 L354 52 L352 52 L356 30 L354 30 L358 16 L362 30 L360 30 L364 52 L362 52 L366 90Z"/>
+      <path d="M420 90 L423 60 L421 60 L425 42 L423 42 L427 30 L431 42 L429 42 L433 60 L431 60 L434 90Z"/>
+      <path d="M500 90 L504 56 L502 56 L506 36 L504 36 L508 20 L512 36 L510 36 L514 56 L512 56 L516 90Z"/>
+      <path d="M560 90 L563 62 L561 62 L565 44 L563 44 L567 32 L571 44 L569 44 L573 62 L571 62 L574 90Z"/>
+    </g>
+  </svg>
+
+  <!-- Charts: 瞭望塔（右侧边缘） -->
+  <svg class="deco deco-tower" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(13,40,24,0.07)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 塔身 -->
+      <line x1="40" y1="20" x2="40" y2="170"/>
+      <line x1="25" y1="170" x2="55" y2="170"/>
+      <line x1="30" y1="140" x2="50" y2="140"/>
+      <line x1="32" y1="110" x2="48" y2="110"/>
+      <!-- 瞭望台 -->
+      <rect x="22" y="16" width="36" height="10" rx="2"/>
+      <rect x="28" y="8" width="24" height="10" rx="2"/>
+      <!-- 屋顶 -->
+      <path d="M18 8 L40 0 L62 8"/>
+      <!-- 交叉支撑 -->
+      <line x1="32" y1="110" x2="48" y2="140"/>
+      <line x1="48" y1="110" x2="32" y2="140"/>
+      <line x1="30" y1="140" x2="50" y2="170"/>
+      <line x1="50" y1="140" x2="30" y2="170"/>
+      <!-- 梯子 -->
+      <line x1="54" y1="30" x2="54" y2="170"/>
+      <line x1="54" y1="40" x2="46" y2="40"/>
+      <line x1="54" y1="55" x2="46" y2="55"/>
+      <line x1="54" y1="70" x2="46" y2="70"/>
+      <line x1="54" y1="85" x2="46" y2="85"/>
+      <line x1="54" y1="100" x2="46" y2="100"/>
+    </g>
+  </svg>
+
+  <!-- Map: 熊（暗色区域·左下的毛玻璃装饰） -->
+  <svg class="deco deco-bear" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g class="deco-line" stroke="rgba(255,255,255,0.06)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 身体 -->
+      <ellipse cx="140" cy="110" rx="65" ry="50"/>
+      <!-- 头 -->
+      <circle cx="140" cy="55" r="32"/>
+      <!-- 耳朵 -->
+      <circle cx="115" cy="30" r="10"/>
+      <circle cx="165" cy="30" r="10"/>
+      <!-- 前腿 -->
+      <ellipse cx="95" cy="145" rx="14" ry="22"/>
+      <ellipse cx="185" cy="145" rx="14" ry="22"/>
+      <!-- 后腿 -->
+      <ellipse cx="85" cy="120" rx="16" ry="24"/>
+      <ellipse cx="195" cy="120" rx="16" ry="24"/>
+      <!-- 眼睛 -->
+      <circle cx="130" cy="52" r="3"/>
+      <circle cx="150" cy="52" r="3"/>
+      <!-- 鼻子 -->
+      <ellipse cx="140" cy="62" rx="5" ry="3"/>
+    </g>
+  </svg>
+
+  <!-- Map: 松树群（右上角） -->
+  <svg class="deco deco-pines-dark" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none" stroke-linejoin="round">
+      <path d="M40 150 L44 110 L42 110 L47 85 L45 85 L50 65 L55 85 L53 85 L58 110 L56 110 L60 150Z"/>
+      <path d="M90 150 L93 120 L91 120 L95 100 L93 100 L97 82 L101 100 L99 100 L103 120 L101 120 L104 150Z"/>
+      <path d="M130 150 L135 105 L133 105 L138 75 L136 75 L142 50 L148 75 L146 75 L151 105 L149 105 L154 150Z"/>
+      <path d="M180 150 L184 115 L182 115 L186 90 L184 90 L188 70 L192 90 L190 90 L194 115 L192 115 L196 150Z"/>
+      <path d="M230 150 L233 118 L231 118 L235 95 L233 95 L237 78 L241 95 L239 95 L243 118 L241 118 L244 150Z"/>
+      <path d="M270 150 L273 125 L271 125 L275 105 L273 105 L277 88 L281 105 L279 105 L283 125 L281 125 L284 150Z"/>
+    </g>
+    <!-- 月亮 -->
+    <circle cx="50" cy="40" r="18" stroke="rgba(255,255,255,0.04)" stroke-width="1" fill="none"/>
+    <circle cx="46" cy="37" r="16" stroke="rgba(255,255,255,0.03)" stroke-width="0.8" fill="none"/>
+  </svg>
+
+  <!-- Compare: 飞鹰（顶部） -->
+  <svg class="deco deco-eagle" viewBox="0 0 160 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(13,40,24,0.06)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 翅膀 -->
+      <path d="M10 45 Q40 20 80 40 Q120 20 150 45"/>
+      <!-- 身体 -->
+      <ellipse cx="80" cy="42" rx="12" ry="8"/>
+      <!-- 头 -->
+      <circle cx="80" cy="35" r="6"/>
+      <!-- 尾羽 -->
+      <path d="M80 50 L72 65"/>
+      <path d="M80 50 L80 68"/>
+      <path d="M80 50 L88 65"/>
+    </g>
+  </svg>
+
+  <!-- Future: 松果装饰（卡片旁） -->
+  <svg class="deco deco-pinecone" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(13,40,24,0.07)" stroke-width="1" stroke-linecap="round" fill="none">
+      <ellipse cx="30" cy="45" rx="16" ry="30"/>
+      <path d="M16 25 Q30 20 44 25"/>
+      <path d="M15 35 Q30 30 45 35"/>
+      <path d="M17 45 Q30 40 43 45"/>
+      <path d="M19 55 Q30 50 41 55"/>
+      <path d="M22 65 Q30 60 38 65"/>
+      <line x1="30" y1="15" x2="30" y2="8"/>
+      <path d="M30 8 Q25 4 22 6"/>
+      <path d="M30 8 Q35 4 38 6"/>
+    </g>
+  </svg>
+
+  <!-- Ending: 篝火（底部中央） -->
+  <svg class="deco deco-campfire" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- 火焰外焰 -->
+      <path d="M60 10 Q45 35 48 50 Q40 65 42 75" stroke="rgba(196,135,74,0.15)" stroke-width="1.8"/>
+      <path d="M60 10 Q75 35 72 50 Q80 65 78 75" stroke="rgba(196,135,74,0.15)" stroke-width="1.8"/>
+      <path d="M60 10 Q60 30 60 48 Q52 55 55 70" stroke="rgba(196,135,74,0.12)" stroke-width="1.5"/>
+      <path d="M60 10 Q60 30 60 48 Q68 55 65 70" stroke="rgba(196,135,74,0.12)" stroke-width="1.5"/>
+      <!-- 火焰内焰 -->
+      <path d="M60 20 Q55 40 57 55 Q52 60 54 68" stroke="rgba(196,135,74,0.2)" stroke-width="1.5"/>
+      <path d="M60 20 Q65 40 63 55 Q68 60 66 68" stroke="rgba(196,135,74,0.2)" stroke-width="1.5"/>
+      <!-- 木柴 -->
+      <line x1="35" y1="78" x2="60" y2="65" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+      <line x1="85" y1="78" x2="60" y2="65" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+      <line x1="40" y1="72" x2="80" y2="72" stroke="rgba(255,255,255,0.06)" stroke-width="1.8"/>
+      <!-- 石子圈 -->
+      <ellipse cx="60" cy="78" rx="35" ry="8" stroke="rgba(255,255,255,0.05)" stroke-width="1" fill="none"/>
+      <circle cx="28" cy="76" r="3" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+      <circle cx="35" cy="82" r="2.5" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+      <circle cx="45" cy="85" r="2" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+      <circle cx="75" cy="85" r="2.5" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+      <circle cx="85" cy="82" r="2" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+      <circle cx="92" cy="76" r="3" stroke="rgba(255,255,255,0.06)" stroke-width="0.8"/>
+    </g>
+  </svg>
+
+  <!-- Timeline: 蘑菇装饰（里程碑卡片下方） -->
+  <svg class="deco deco-mushrooms" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(13,40,24,0.06)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 蘑菇1 -->
+      <path d="M25 50 Q25 35 25 30"/>
+      <path d="M15 30 Q25 20 35 30" fill="rgba(13,40,24,0.03)"/>
+      <!-- 蘑菇2 -->
+      <path d="M50 50 Q50 38 50 35"/>
+      <path d="M40 35 Q50 28 60 35" fill="rgba(13,40,24,0.03)"/>
+      <!-- 蘑菇3 -->
+      <path d="M72 50 Q72 40 72 36"/>
+      <path d="M64 36 Q72 30 80 36" fill="rgba(13,40,24,0.03)"/>
+      <!-- 地面草 -->
+      <path d="M10 52 Q13 48 16 52"/>
+      <path d="M38 52 Q41 46 44 52"/>
+      <path d="M62 52 Q65 47 68 52"/>
+      <path d="M86 52 Q89 48 92 52"/>
+    </g>
+  </svg>
+
+  <!-- 全页散布小松树 -->
+  <svg class="deco deco-small-pine-1" viewBox="0 0 40 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 10 L24 22 L22 22 L26 34 L24 34 L28 46 L12 46 L16 34 L14 34 L18 22 L16 22Z" stroke="rgba(13,40,24,0.05)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  </svg>
+  <svg class="deco deco-small-pine-2" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 8 L22 20 L20 20 L24 32 L22 32 L26 42 L10 42 L14 32 L12 32 L16 20 L14 20Z" stroke="rgba(13,40,24,0.04)" stroke-width="0.8" fill="none" stroke-linejoin="round"/>
+  </svg>
+
+</div>
